@@ -45,7 +45,7 @@ const Testimonials = () => {
   const styles = {
     section: {
       padding: '120px 0',
-      background: 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)',
+      background: 'linear-gradient(180deg, #111827 0%, #0a0f1d 100%)',
       position: 'relative',
       overflow: 'hidden',
     },
@@ -58,6 +58,7 @@ const Testimonials = () => {
       height: '600px',
       borderRadius: '50%',
       background: 'radial-gradient(circle, rgba(234,179,8,0.05) 0%, transparent 70%)',
+      pointerEvents: 'none',
     },
     container: {
       maxWidth: '900px',
@@ -68,7 +69,7 @@ const Testimonials = () => {
     },
     header: {
       textAlign: 'center',
-      marginBottom: '64px',
+      marginBottom: '56px',
     },
     sectionTag: {
       display: 'inline-flex',
@@ -88,7 +89,7 @@ const Testimonials = () => {
       borderRadius: '2px',
     },
     heading: {
-      fontSize: 'clamp(2rem, 4vw, 3rem)',
+      fontSize: 'clamp(1.8rem, 4vw, 3rem)',
       fontWeight: 800,
       color: '#fff',
       lineHeight: 1.2,
@@ -98,7 +99,7 @@ const Testimonials = () => {
     },
     testimonialCard: {
       textAlign: 'center',
-      padding: '48px 40px',
+      padding: '48px 36px',
       borderRadius: '24px',
       background: 'rgba(255,255,255,0.03)',
       border: '1px solid rgba(255,255,255,0.08)',
@@ -109,8 +110,8 @@ const Testimonials = () => {
       top: '-20px',
       left: '50%',
       transform: 'translateX(-50%)',
-      width: '48px',
-      height: '48px',
+      width: '44px',
+      height: '44px',
       borderRadius: '50%',
       background: 'linear-gradient(135deg, #eab308, #ca8a04)',
       display: 'flex',
@@ -121,45 +122,45 @@ const Testimonials = () => {
       display: 'flex',
       justifyContent: 'center',
       gap: '4px',
-      marginBottom: '24px',
+      marginBottom: '20px',
       marginTop: '8px',
     },
     text: {
-      fontSize: '1.15rem',
-      color: 'rgba(255,255,255,0.8)',
-      lineHeight: 1.8,
+      fontSize: '1.1rem',
+      color: 'rgba(255,255,255,0.85)',
+      lineHeight: 1.75,
       fontStyle: 'italic',
-      marginBottom: '32px',
-      minHeight: '100px',
+      marginBottom: '28px',
+      minHeight: '80px',
     },
     avatar: {
-      width: '72px',
-      height: '72px',
+      width: '64px',
+      height: '64px',
       borderRadius: '50%',
       objectFit: 'cover',
-      margin: '0 auto 16px',
-      border: '3px solid rgba(234,179,8,0.3)',
+      margin: '0 auto 12px',
+      border: '2px solid rgba(234,179,8,0.4)',
     },
     name: {
-      fontSize: '1.1rem',
+      fontSize: '1.05rem',
       fontWeight: 700,
       color: '#fff',
-      marginBottom: '4px',
+      marginBottom: '2px',
     },
     role: {
-      fontSize: '0.9rem',
+      fontSize: '0.85rem',
       color: '#eab308',
     },
     navRow: {
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
-      gap: '24px',
-      marginTop: '40px',
+      gap: '20px',
+      marginTop: '32px',
     },
     navBtn: {
-      width: '48px',
-      height: '48px',
+      width: '44px',
+      height: '44px',
       borderRadius: '50%',
       background: 'rgba(255,255,255,0.06)',
       border: '1px solid rgba(255,255,255,0.1)',
@@ -175,7 +176,7 @@ const Testimonials = () => {
       gap: '8px',
     },
     dot: (isActive) => ({
-      width: isActive ? '32px' : '8px',
+      width: isActive ? '28px' : '8px',
       height: '8px',
       borderRadius: '4px',
       background: isActive ? '#eab308' : 'rgba(255,255,255,0.2)',
@@ -201,16 +202,16 @@ const Testimonials = () => {
           </h2>
         </div>
 
-        <div style={styles.testimonialCard} data-aos="fade-up" data-aos-delay="200">
+        <div className="testimonial-card" style={styles.testimonialCard} data-aos="fade-up" data-aos-delay="200">
           <div style={styles.quoteIcon}>
-            <Quote size={22} color="#0f172a" />
+            <Quote size={20} color="#0a0f1d" />
           </div>
           <div style={styles.stars}>
             {[...Array(t.rating)].map((_, i) => (
-              <Star key={i} size={20} fill="#eab308" color="#eab308" />
+              <Star key={i} size={18} fill="#eab308" color="#eab308" />
             ))}
           </div>
-          <p style={styles.text}>"{t.text}"</p>
+          <p className="testimonial-text" style={styles.text}>&ldquo;{t.text}&rdquo;</p>
           <img src={t.image} alt={t.name} style={styles.avatar} />
           <div style={styles.name}>{t.name}</div>
           <div style={styles.role}>{t.role}</div>
@@ -220,6 +221,7 @@ const Testimonials = () => {
           <button
             style={styles.navBtn}
             onClick={() => setActive((prev) => (prev - 1 + testimonials.length) % testimonials.length)}
+            aria-label="Previous testimonial"
             onMouseEnter={(e) => {
               e.currentTarget.style.background = 'rgba(234,179,8,0.2)';
               e.currentTarget.style.borderColor = 'rgba(234,179,8,0.4)';
@@ -229,7 +231,7 @@ const Testimonials = () => {
               e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
             }}
           >
-            <ChevronLeft size={22} />
+            <ChevronLeft size={20} />
           </button>
           <div style={styles.dots}>
             {testimonials.map((_, i) => (
@@ -239,6 +241,7 @@ const Testimonials = () => {
           <button
             style={styles.navBtn}
             onClick={() => setActive((prev) => (prev + 1) % testimonials.length)}
+            aria-label="Next testimonial"
             onMouseEnter={(e) => {
               e.currentTarget.style.background = 'rgba(234,179,8,0.2)';
               e.currentTarget.style.borderColor = 'rgba(234,179,8,0.4)';
@@ -248,7 +251,7 @@ const Testimonials = () => {
               e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
             }}
           >
-            <ChevronRight size={22} />
+            <ChevronRight size={20} />
           </button>
         </div>
       </div>

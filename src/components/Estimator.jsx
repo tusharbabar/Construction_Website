@@ -61,7 +61,7 @@ const Estimator = () => {
     },
     header: {
       textAlign: 'center',
-      marginBottom: '60px',
+      marginBottom: '50px',
     },
     sectionTag: {
       display: 'inline-flex',
@@ -81,7 +81,7 @@ const Estimator = () => {
       borderRadius: '2px',
     },
     heading: {
-      fontSize: 'clamp(2rem, 4vw, 3rem)',
+      fontSize: 'clamp(1.8rem, 4vw, 3rem)',
       fontWeight: 800,
       color: '#fff',
       lineHeight: 1.2,
@@ -91,47 +91,48 @@ const Estimator = () => {
       color: '#eab308',
     },
     subHeading: {
-      fontSize: '1.1rem',
+      fontSize: '1.05rem',
       color: 'rgba(255,255,255,0.6)',
       maxWidth: '650px',
       margin: '0 auto',
+      lineHeight: 1.7,
     },
     cardWrapper: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 540px), 1fr))',
-      gap: '36px',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 500px), 1fr))',
+      gap: '32px',
       background: 'rgba(255,255,255,0.02)',
       border: '1px solid rgba(255,255,255,0.08)',
       borderRadius: '24px',
-      padding: '40px',
+      padding: '36px',
       backdropFilter: 'blur(16px)',
       boxShadow: '0 20px 50px rgba(0,0,0,0.4)',
     },
     controlsCol: {
       display: 'flex',
       flexDirection: 'column',
-      gap: '28px',
+      gap: '24px',
     },
     label: {
       display: 'block',
-      fontSize: '0.95rem',
+      fontSize: '0.9rem',
       fontWeight: 600,
       color: '#fff',
-      marginBottom: '12px',
+      marginBottom: '10px',
     },
     pillGrid: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
-      gap: '10px',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))',
+      gap: '8px',
     },
     pillBtn: (active) => ({
-      padding: '12px 14px',
+      padding: '11px 12px',
       borderRadius: '12px',
       border: active ? '1px solid #eab308' : '1px solid rgba(255,255,255,0.1)',
       background: active ? 'rgba(234,179,8,0.15)' : 'rgba(255,255,255,0.04)',
       color: active ? '#eab308' : 'rgba(255,255,255,0.7)',
       fontWeight: active ? 700 : 500,
-      fontSize: '0.85rem',
+      fontSize: '0.82rem',
       cursor: 'pointer',
       transition: 'all 0.25s ease',
       textAlign: 'center',
@@ -142,7 +143,7 @@ const Estimator = () => {
       gap: '8px',
     },
     sliderValue: {
-      fontSize: '1.4rem',
+      fontSize: '1.25rem',
       fontWeight: 800,
       color: '#eab308',
     },
@@ -154,19 +155,19 @@ const Estimator = () => {
     },
     addonsGrid: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-      gap: '12px',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+      gap: '10px',
     },
     addonCard: (active) => ({
-      padding: '14px',
+      padding: '12px',
       borderRadius: '12px',
       border: active ? '1px solid rgba(234,179,8,0.5)' : '1px solid rgba(255,255,255,0.06)',
       background: active ? 'rgba(234,179,8,0.08)' : 'rgba(255,255,255,0.02)',
       cursor: 'pointer',
       display: 'flex',
       alignItems: 'center',
-      gap: '10px',
-      fontSize: '0.85rem',
+      gap: '8px',
+      fontSize: '0.82rem',
       fontWeight: 600,
       color: active ? '#fff' : 'rgba(255,255,255,0.6)',
       transition: 'all 0.2s ease',
@@ -175,36 +176,37 @@ const Estimator = () => {
       background: 'linear-gradient(135deg, rgba(234,179,8,0.08) 0%, rgba(20,28,48,0.6) 100%)',
       borderRadius: '20px',
       border: '1px solid rgba(234,179,8,0.25)',
-      padding: '36px',
+      padding: '32px',
       display: 'flex',
       flexDirection: 'column',
       justifyContent: 'space-between',
       position: 'relative',
     },
     priceTag: {
-      fontSize: 'clamp(2.2rem, 5vw, 3.4rem)',
+      fontSize: 'clamp(1.9rem, 4.5vw, 3.2rem)',
       fontWeight: 800,
       color: '#eab308',
       lineHeight: 1.1,
-      margin: '12px 0',
+      margin: '10px 0',
       letterSpacing: '-1px',
     },
     ctaBtn: {
       background: 'linear-gradient(135deg, #eab308, #ca8a04)',
       color: '#0a0f1d',
-      padding: '16px 28px',
+      padding: '15px 24px',
       borderRadius: '14px',
       border: 'none',
       fontWeight: 700,
-      fontSize: '1rem',
+      fontSize: '0.95rem',
       cursor: 'pointer',
       display: 'inline-flex',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: '10px',
+      gap: '8px',
       transition: 'all 0.3s ease',
       boxShadow: '0 8px 25px rgba(234,179,8,0.35)',
-      marginTop: '24px',
+      marginTop: '20px',
+      width: '100%',
     },
   };
 
@@ -225,12 +227,12 @@ const Estimator = () => {
           </p>
         </div>
 
-        <div style={styles.cardWrapper} data-aos="fade-up" data-aos-delay="150">
+        <div className="estimator-wrapper" style={styles.cardWrapper} data-aos="fade-up" data-aos-delay="150">
           <div style={styles.controlsCol}>
             {/* 1. Project Type */}
             <div>
               <span style={styles.label}>1. Select Project Sector</span>
-              <div style={styles.pillGrid}>
+              <div className="estimator-pills" style={styles.pillGrid}>
                 {[
                   { id: 'commercial', label: 'Commercial' },
                   { id: 'residential', label: 'Residential' },
@@ -265,17 +267,17 @@ const Estimator = () => {
                 onChange={(e) => setSqft(Number(e.target.value))}
                 style={styles.rangeInput}
               />
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'rgba(255,255,255,0.4)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: 'rgba(255,255,255,0.4)' }}>
                 <span>500 sq ft</span>
-                <span>10,000 sq ft</span>
-                <span>20,000+ sq ft</span>
+                <span>10k sq ft</span>
+                <span>20k+ sq ft</span>
               </div>
             </div>
 
             {/* 3. Build Quality Tier */}
             <div>
-              <span style={styles.label}>3. Finish & Material Quality Tier</span>
-              <div style={styles.pillGrid}>
+              <span style={styles.label}>3. Finish &amp; Material Quality Tier</span>
+              <div className="estimator-pills" style={styles.pillGrid}>
                 {[
                   { id: 'standard', label: 'Standard Code' },
                   { id: 'premium', label: 'Premium Architectural' },
@@ -298,8 +300,8 @@ const Estimator = () => {
               <span style={styles.label}>4. Optional Infrastructure Upgrades</span>
               <div style={styles.addonsGrid}>
                 {[
-                  { key: 'solar', label: 'Solar Energy & Grid Battery' },
-                  { key: 'smartHome', label: 'Smart Automation & IoT' },
+                  { key: 'solar', label: 'Solar Energy & Battery' },
+                  { key: 'smartHome', label: 'Smart IoT Automation' },
                   { key: 'landscaping', label: 'Architectural Landscaping' },
                   { key: 'interiorDesign', label: 'Custom Furnishings' },
                 ].map((addon) => (
@@ -309,7 +311,7 @@ const Estimator = () => {
                     onClick={() => toggleAddon(addon.key)}
                   >
                     <CheckCircle2
-                      size={18}
+                      size={16}
                       color={addons[addon.key] ? '#eab308' : 'rgba(255,255,255,0.3)'}
                     />
                     <span>{addon.label}</span>
@@ -320,29 +322,29 @@ const Estimator = () => {
           </div>
 
           {/* Result Output Card */}
-          <div style={styles.outputCol}>
+          <div className="estimator-output" style={styles.outputCol}>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#eab308', fontSize: '0.85rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>
-                <Sparkles size={16} /> Estimated Budget Window
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#eab308', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>
+                <Sparkles size={15} /> Estimated Budget Window
               </div>
-              <div style={styles.priceTag}>
+              <div className="estimator-price" style={styles.priceTag}>
                 ${minCost.toLocaleString()} - ${maxCost.toLocaleString()}
               </div>
-              <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.95rem', lineHeight: 1.6 }}>
-                Based on <strong>{sqft.toLocaleString()} sq ft</strong> of <strong>{tier}</strong> quality {projectType} construction.
+              <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.9rem', lineHeight: 1.6 }}>
+                Based on <strong>{sqft.toLocaleString()} sq ft</strong> of <strong>{tier}</strong> grade {projectType} construction.
               </p>
             </div>
 
-            <div style={{ margin: '24px 0', padding: '16px 0', borderTop: '1px solid rgba(255,255,255,0.08)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '0.9rem', color: 'rgba(255,255,255,0.7)' }}>
+            <div style={{ margin: '20px 0', padding: '14px 0', borderTop: '1px solid rgba(255,255,255,0.08)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '0.85rem', color: 'rgba(255,255,255,0.7)' }}>
                 <span>Estimated Build Duration:</span>
                 <strong style={{ color: '#fff' }}>~{estimatedMonths} Months</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '0.9rem', color: 'rgba(255,255,255,0.7)' }}>
-                <span>Permits & Safety Compliance:</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '0.85rem', color: 'rgba(255,255,255,0.7)' }}>
+                <span>Permits &amp; Compliance:</span>
                 <strong style={{ color: '#10b981' }}>Included 100%</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', color: 'rgba(255,255,255,0.7)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: 'rgba(255,255,255,0.7)' }}>
                 <span>Structural Warranty:</span>
                 <strong style={{ color: '#eab308' }}>15-Year Guarantee</strong>
               </div>

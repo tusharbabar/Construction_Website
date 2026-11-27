@@ -5,7 +5,7 @@ const Footer = () => {
 
   const styles = {
     footer: {
-      background: 'linear-gradient(180deg, #0f172a 0%, #030712 100%)',
+      background: 'linear-gradient(180deg, #0a0f1d 0%, #030712 100%)',
       position: 'relative',
       overflow: 'hidden',
     },
@@ -16,39 +16,39 @@ const Footer = () => {
     container: {
       maxWidth: '1280px',
       margin: '0 auto',
-      padding: '80px 24px 0',
+      padding: '70px 24px 0',
     },
     grid: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))',
-      gap: '48px',
-      marginBottom: '64px',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+      gap: '40px',
+      marginBottom: '56px',
     },
     brand: {},
     logo: {
       display: 'flex',
       alignItems: 'center',
-      gap: '10px',
+      gap: '8px',
       color: '#fff',
-      fontSize: '1.6rem',
+      fontSize: '1.5rem',
       fontWeight: 800,
-      marginBottom: '16px',
+      marginBottom: '14px',
       textDecoration: 'none',
     },
     logoSpan: { color: '#eab308' },
     brandDesc: {
-      fontSize: '0.95rem',
+      fontSize: '0.9rem',
       color: 'rgba(255,255,255,0.5)',
       lineHeight: 1.7,
-      marginBottom: '24px',
+      marginBottom: '20px',
     },
     socialRow: {
       display: 'flex',
-      gap: '12px',
+      gap: '10px',
     },
     socialBtn: {
-      width: '40px',
-      height: '40px',
+      width: '38px',
+      height: '38px',
       borderRadius: '10px',
       background: 'rgba(255,255,255,0.05)',
       border: '1px solid rgba(255,255,255,0.08)',
@@ -60,18 +60,18 @@ const Footer = () => {
       transition: 'all 0.3s ease',
     },
     colTitle: {
-      fontSize: '1.1rem',
+      fontSize: '1.05rem',
       fontWeight: 700,
       color: '#fff',
-      marginBottom: '24px',
+      marginBottom: '20px',
       position: 'relative',
-      paddingBottom: '12px',
+      paddingBottom: '10px',
     },
     colTitleUnderline: {
       position: 'absolute',
       bottom: 0,
       left: 0,
-      width: '40px',
+      width: '36px',
       height: '2px',
       background: '#eab308',
       borderRadius: '2px',
@@ -82,12 +82,12 @@ const Footer = () => {
       margin: 0,
       display: 'flex',
       flexDirection: 'column',
-      gap: '12px',
+      gap: '10px',
     },
     link: {
-      color: 'rgba(255,255,255,0.5)',
+      color: 'rgba(255,255,255,0.55)',
       textDecoration: 'none',
-      fontSize: '0.95rem',
+      fontSize: '0.9rem',
       transition: 'all 0.3s ease',
       cursor: 'pointer',
       display: 'flex',
@@ -98,11 +98,11 @@ const Footer = () => {
       display: 'flex',
       alignItems: 'flex-start',
       gap: '12px',
-      marginBottom: '16px',
+      marginBottom: '14px',
     },
     contactIcon: {
-      width: '36px',
-      height: '36px',
+      width: '34px',
+      height: '34px',
       borderRadius: '8px',
       background: 'rgba(234,179,8,0.1)',
       display: 'flex',
@@ -111,8 +111,8 @@ const Footer = () => {
       flexShrink: 0,
     },
     contactText: {
-      fontSize: '0.9rem',
-      color: 'rgba(255,255,255,0.5)',
+      fontSize: '0.88rem',
+      color: 'rgba(255,255,255,0.55)',
       lineHeight: 1.5,
     },
     bottom: {
@@ -125,15 +125,15 @@ const Footer = () => {
       gap: '16px',
     },
     copyright: {
-      fontSize: '0.9rem',
+      fontSize: '0.85rem',
       color: 'rgba(255,255,255,0.4)',
     },
     copyrightHighlight: {
       color: '#eab308',
     },
     backToTop: {
-      width: '44px',
-      height: '44px',
+      width: '42px',
+      height: '42px',
       borderRadius: '50%',
       background: 'linear-gradient(135deg, #eab308, #ca8a04)',
       border: 'none',
@@ -151,6 +151,7 @@ const Footer = () => {
     { name: 'About Us', id: 'about' },
     { name: 'Services', id: 'services' },
     { name: 'Projects', id: 'projects' },
+    { name: 'Estimator', id: 'estimator' },
     { name: 'Testimonials', id: 'testimonials' },
     { name: 'Contact', id: 'contact' },
   ];
@@ -173,10 +174,10 @@ const Footer = () => {
     <footer style={styles.footer}>
       <div style={styles.topBorder} />
       <div style={styles.container}>
-        <div style={styles.grid}>
+        <div className="footer-grid" style={styles.grid}>
           <div style={styles.brand}>
             <a href="#home" style={styles.logo}>
-              <HardHat size={28} color="#eab308" />
+              <HardHat size={26} color="#eab308" />
               Build<span style={styles.logoSpan}>Craft</span>
             </a>
             <p style={styles.brandDesc}>
@@ -207,7 +208,7 @@ const Footer = () => {
                     e.currentTarget.style.transform = 'translateY(0)';
                   }}
                 >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     {item.svg}
                   </svg>
                 </button>
@@ -217,7 +218,7 @@ const Footer = () => {
 
           <div>
             <h4 style={styles.colTitle}>
-              Quick Links
+              Quick Navigation
               <div style={styles.colTitleUnderline} />
             </h4>
             <ul style={styles.linkList}>
@@ -228,10 +229,10 @@ const Footer = () => {
                     onClick={() => scrollToSection(link.id)}
                     onMouseEnter={(e) => {
                       e.target.style.color = '#eab308';
-                      e.target.style.paddingLeft = '8px';
+                      e.target.style.paddingLeft = '6px';
                     }}
                     onMouseLeave={(e) => {
-                      e.target.style.color = 'rgba(255,255,255,0.5)';
+                      e.target.style.color = 'rgba(255,255,255,0.55)';
                       e.target.style.paddingLeft = '0';
                     }}
                   >
@@ -255,10 +256,10 @@ const Footer = () => {
                     onClick={() => scrollToSection('services')}
                     onMouseEnter={(e) => {
                       e.target.style.color = '#eab308';
-                      e.target.style.paddingLeft = '8px';
+                      e.target.style.paddingLeft = '6px';
                     }}
                     onMouseLeave={(e) => {
-                      e.target.style.color = 'rgba(255,255,255,0.5)';
+                      e.target.style.color = 'rgba(255,255,255,0.55)';
                       e.target.style.paddingLeft = '0';
                     }}
                   >
@@ -276,43 +277,43 @@ const Footer = () => {
             </h4>
             <div style={styles.contactItem}>
               <div style={styles.contactIcon}>
-                <MapPin size={18} color="#eab308" />
+                <MapPin size={16} color="#eab308" />
               </div>
               <span style={styles.contactText}>123 Construction Ave,<br />New York, NY 10001</span>
             </div>
             <div style={styles.contactItem}>
               <div style={styles.contactIcon}>
-                <Phone size={18} color="#eab308" />
+                <Phone size={16} color="#eab308" />
               </div>
               <span style={styles.contactText}>+1 (555) 123-4567</span>
             </div>
             <div style={styles.contactItem}>
               <div style={styles.contactIcon}>
-                <Mail size={18} color="#eab308" />
+                <Mail size={16} color="#eab308" />
               </div>
               <span style={styles.contactText}>info@buildcraft.com</span>
             </div>
           </div>
         </div>
 
-        <div style={styles.bottom}>
+        <div className="footer-bottom" style={styles.bottom}>
           <p style={styles.copyright}>
-            © 2024 <span style={styles.copyrightHighlight}>BuildCraft</span>. All rights reserved.
+            © 2024 <span style={styles.copyrightHighlight}>BuildCraft Inc.</span> All architectural rights reserved.
           </p>
           <button
             style={styles.backToTop}
             onClick={scrollToTop}
             aria-label="Back to top"
             onMouseEnter={(e) => {
-              e.currentTarget.style.transform = 'translateY(-4px)';
-              e.currentTarget.style.boxShadow = '0 8px 25px rgba(234,179,8,0.4)';
+              e.currentTarget.style.transform = 'translateY(-3px)';
+              e.currentTarget.style.boxShadow = '0 6px 20px rgba(234,179,8,0.4)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = 'translateY(0)';
               e.currentTarget.style.boxShadow = '0 4px 15px rgba(234,179,8,0.3)';
             }}
           >
-            <ArrowUp size={20} color="#0f172a" />
+            <ArrowUp size={18} color="#0a0f1d" />
           </button>
         </div>
       </div>

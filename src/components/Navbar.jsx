@@ -6,10 +6,21 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
 
   const navLinks = ['Home', 'About', 'Services', 'Projects', 'Estimator', 'Testimonials', 'Contact'];
 
@@ -20,41 +31,42 @@ const Navbar = () => {
       left: 0,
       right: 0,
       zIndex: 1000,
-      padding: scrolled ? '12px 0' : '20px 0',
-      background: scrolled ? 'rgba(15, 23, 42, 0.95)' : 'transparent',
+      padding: scrolled ? '10px 0' : '18px 0',
+      background: scrolled ? 'rgba(10, 15, 29, 0.95)' : 'transparent',
       backdropFilter: scrolled ? 'blur(20px)' : 'none',
-      transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+      transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
       borderBottom: scrolled ? '1px solid rgba(234, 179, 8, 0.2)' : 'none',
     },
     container: {
       maxWidth: '1280px',
       margin: '0 auto',
-      padding: '0 24px',
+      padding: '0 20px',
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'center',
+      width: '100%',
     },
     logo: {
       display: 'flex',
       alignItems: 'center',
-      gap: '10px',
+      gap: '8px',
       textDecoration: 'none',
       color: '#fff',
-      fontSize: '1.6rem',
+      fontSize: '1.45rem',
       fontWeight: 800,
       letterSpacing: '-0.5px',
     },
     logoIcon: {
       color: '#eab308',
-      width: 32,
-      height: 32,
+      width: 28,
+      height: 28,
     },
     logoSpan: {
       color: '#eab308',
     },
     desktopLinks: {
       display: 'flex',
-      gap: '8px',
+      gap: '6px',
       listStyle: 'none',
       margin: 0,
       padding: 0,
@@ -62,65 +74,72 @@ const Navbar = () => {
     link: {
       color: 'rgba(255,255,255,0.8)',
       textDecoration: 'none',
-      padding: '8px 16px',
+      padding: '8px 14px',
       borderRadius: '8px',
-      fontSize: '0.95rem',
+      fontSize: '0.9rem',
       fontWeight: 500,
-      transition: 'all 0.3s ease',
+      transition: 'all 0.25s ease',
       cursor: 'pointer',
     },
     ctaButton: {
       background: 'linear-gradient(135deg, #eab308, #ca8a04)',
-      color: '#0f172a',
-      padding: '10px 24px',
+      color: '#0a0f1d',
+      padding: '9px 22px',
       borderRadius: '50px',
       border: 'none',
       fontWeight: 700,
-      fontSize: '0.95rem',
+      fontSize: '0.9rem',
       cursor: 'pointer',
       transition: 'all 0.3s ease',
       boxShadow: '0 4px 15px rgba(234, 179, 8, 0.3)',
     },
     mobileToggle: {
       display: 'none',
-      background: 'none',
-      border: 'none',
+      background: 'rgba(255, 255, 255, 0.05)',
+      border: '1px solid rgba(255, 255, 255, 0.1)',
+      borderRadius: '10px',
       color: '#fff',
       cursor: 'pointer',
-      padding: '4px',
+      padding: '8px',
+      width: '42px',
+      height: '42px',
     },
     mobileMenu: {
       position: 'fixed',
       top: 0,
       right: 0,
-      width: '280px',
+      width: 'min(300px, 82vw)',
       height: '100vh',
-      background: 'rgba(15, 23, 42, 0.98)',
-      backdropFilter: 'blur(20px)',
+      background: 'rgba(10, 15, 29, 0.98)',
+      backdropFilter: 'blur(25px)',
       transform: isOpen ? 'translateX(0)' : 'translateX(100%)',
-      transition: 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-      padding: '80px 32px 32px',
+      transition: 'transform 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
+      padding: '80px 24px 32px',
       display: 'flex',
       flexDirection: 'column',
-      gap: '8px',
-      zIndex: 999,
+      gap: '6px',
+      zIndex: 1002,
+      overflowY: 'auto',
+      boxShadow: '-10px 0 30px rgba(0,0,0,0.6)',
+      borderLeft: '1px solid rgba(234, 179, 8, 0.2)',
     },
     mobileLink: {
-      color: 'rgba(255,255,255,0.8)',
+      color: 'rgba(255,255,255,0.85)',
       textDecoration: 'none',
-      padding: '14px 20px',
-      borderRadius: '12px',
-      fontSize: '1.1rem',
-      fontWeight: 500,
-      transition: 'all 0.3s ease',
+      padding: '12px 16px',
+      borderRadius: '10px',
+      fontSize: '1rem',
+      fontWeight: 600,
+      transition: 'all 0.25s ease',
       cursor: 'pointer',
       display: 'block',
     },
     overlay: {
       position: 'fixed',
       inset: 0,
-      background: 'rgba(0,0,0,0.5)',
-      zIndex: 998,
+      background: 'rgba(0,0,0,0.65)',
+      backdropFilter: 'blur(4px)',
+      zIndex: 1001,
       opacity: isOpen ? 1 : 0,
       pointerEvents: isOpen ? 'auto' : 'none',
       transition: 'opacity 0.3s ease',
@@ -183,14 +202,28 @@ const Navbar = () => {
             style={styles.mobileToggle}
             className="mobile-toggle"
             onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle navigation menu"
           >
-            {isOpen ? <X size={28} /> : <Menu size={28} />}
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </nav>
 
       <div style={styles.overlay} onClick={() => setIsOpen(false)} />
       <div style={styles.mobileMenu}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', paddingBottom: '16px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+          <span style={{ color: '#fff', fontWeight: 800, fontSize: '1.2rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <HardHat size={22} color="#eab308" /> Build<span style={{ color: '#eab308' }}>Craft</span>
+          </span>
+          <button
+            onClick={() => setIsOpen(false)}
+            style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', padding: '4px' }}
+            aria-label="Close menu"
+          >
+            <X size={22} />
+          </button>
+        </div>
+
         {navLinks.map((link) => (
           <a
             key={link}
@@ -198,10 +231,10 @@ const Navbar = () => {
             onClick={() => scrollTo(link)}
             onMouseEnter={(e) => {
               e.target.style.color = '#eab308';
-              e.target.style.background = 'rgba(234, 179, 8, 0.1)';
+              e.target.style.background = 'rgba(234, 179, 8, 0.12)';
             }}
             onMouseLeave={(e) => {
-              e.target.style.color = 'rgba(255,255,255,0.8)';
+              e.target.style.color = 'rgba(255,255,255,0.85)';
               e.target.style.background = 'transparent';
             }}
           >
@@ -209,7 +242,7 @@ const Navbar = () => {
           </a>
         ))}
         <button
-          style={{ ...styles.ctaButton, marginTop: '16px', width: '100%' }}
+          style={{ ...styles.ctaButton, marginTop: '20px', width: '100%', padding: '14px' }}
           onClick={() => scrollTo('Contact')}
         >
           Get a Quote

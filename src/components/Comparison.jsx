@@ -15,7 +15,9 @@ const Comparison = () => {
   }, []);
 
   const handleTouchMove = (e) => {
-    handleMove(e.touches[0].clientX);
+    if (e.touches && e.touches[0]) {
+      handleMove(e.touches[0].clientX);
+    }
   };
 
   const handleMouseMove = (e) => {
@@ -57,7 +59,7 @@ const Comparison = () => {
       borderRadius: '2px',
     },
     heading: {
-      fontSize: 'clamp(2rem, 4vw, 3rem)',
+      fontSize: 'clamp(1.8rem, 4vw, 3rem)',
       fontWeight: 800,
       color: '#fff',
       lineHeight: 1.2,
@@ -67,7 +69,7 @@ const Comparison = () => {
       color: '#eab308',
     },
     subHeading: {
-      fontSize: '1.1rem',
+      fontSize: '1.05rem',
       color: 'rgba(255,255,255,0.6)',
       maxWidth: '650px',
       margin: '0 auto',
@@ -76,13 +78,14 @@ const Comparison = () => {
       position: 'relative',
       maxWidth: '1000px',
       margin: '0 auto',
-      height: '520px',
+      height: '500px',
       borderRadius: '24px',
       overflow: 'hidden',
       boxShadow: '0 25px 60px rgba(0,0,0,0.5)',
       border: '2px solid rgba(234, 179, 8, 0.25)',
       userSelect: 'none',
       cursor: 'ew-resize',
+      touchAction: 'none',
     },
     imageAfter: {
       position: 'absolute',
@@ -90,42 +93,37 @@ const Comparison = () => {
       width: '100%',
       height: '100%',
       objectFit: 'cover',
-    },
-    imageBeforeWrapper: {
-      position: 'absolute',
-      top: 0,
-      left: 0,
-      bottom: 0,
-      width: `${sliderPos}%`,
-      overflow: 'hidden',
+      display: 'block',
     },
     imageBefore: {
       position: 'absolute',
-      top: 0,
-      left: 0,
+      inset: 0,
+      width: '100%',
       height: '100%',
-      width: '1000px',
-      maxWidth: 'none',
       objectFit: 'cover',
+      display: 'block',
+      clipPath: `inset(0 ${100 - sliderPos}% 0 0)`,
+      WebkitClipPath: `inset(0 ${100 - sliderPos}% 0 0)`,
     },
     divider: {
       position: 'absolute',
       top: 0,
       bottom: 0,
       left: `${sliderPos}%`,
-      width: '4px',
+      width: '3px',
       background: '#eab308',
       transform: 'translateX(-50%)',
       pointerEvents: 'none',
-      boxShadow: '0 0 15px rgba(234,179,8,0.8)',
+      boxShadow: '0 0 16px rgba(234,179,8,0.9)',
+      zIndex: 4,
     },
     handle: {
       position: 'absolute',
       top: '50%',
       left: `${sliderPos}%`,
       transform: 'translate(-50%, -50%)',
-      width: '52px',
-      height: '52px',
+      width: '46px',
+      height: '46px',
       borderRadius: '50%',
       background: 'linear-gradient(135deg, #eab308, #ca8a04)',
       boxShadow: '0 0 25px rgba(234,179,8,0.7)',
@@ -138,14 +136,14 @@ const Comparison = () => {
     },
     badgeBefore: {
       position: 'absolute',
-      top: '24px',
-      left: '24px',
-      background: 'rgba(10,15,29,0.8)',
-      backdropFilter: 'blur(10px)',
+      top: '20px',
+      left: '20px',
+      background: 'rgba(10,15,29,0.85)',
+      backdropFilter: 'blur(8px)',
       color: '#fff',
-      padding: '8px 18px',
+      padding: '8px 16px',
       borderRadius: '50px',
-      fontSize: '0.85rem',
+      fontSize: '0.8rem',
       fontWeight: 700,
       letterSpacing: '1px',
       textTransform: 'uppercase',
@@ -154,13 +152,13 @@ const Comparison = () => {
     },
     badgeAfter: {
       position: 'absolute',
-      top: '24px',
-      right: '24px',
-      background: 'rgba(234,179,8,0.9)',
+      top: '20px',
+      right: '20px',
+      background: 'rgba(234,179,8,0.95)',
       color: '#0a0f1d',
-      padding: '8px 18px',
+      padding: '8px 16px',
       borderRadius: '50px',
-      fontSize: '0.85rem',
+      fontSize: '0.8rem',
       fontWeight: 800,
       letterSpacing: '1px',
       textTransform: 'uppercase',
@@ -176,6 +174,7 @@ const Comparison = () => {
       alignItems: 'center',
       justifyContent: 'center',
       gap: '8px',
+      padding: '0 16px',
     },
   };
 
@@ -198,42 +197,47 @@ const Comparison = () => {
 
         <div
           ref={containerRef}
+          className="compare-wrapper"
           style={styles.compareWrapper}
           data-aos="zoom-in"
           onMouseDown={() => setIsDragging(true)}
           onMouseUp={() => setIsDragging(false)}
           onMouseLeave={() => setIsDragging(false)}
           onMouseMove={handleMouseMove}
+          onTouchStart={() => setIsDragging(true)}
+          onTouchEnd={() => setIsDragging(false)}
           onTouchMove={handleTouchMove}
         >
           {/* After Image (Background) */}
           <img
             src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80"
-            alt="After Renovation"
+            alt="Completed Build"
             style={styles.imageAfter}
           />
-          <div style={styles.badgeAfter}>Completed Build</div>
+          <div className="compare-badge compare-badge-right" style={styles.badgeAfter}>
+            Completed Build
+          </div>
 
-          {/* Before Image (Clipped Left Side) */}
-          <div style={styles.imageBeforeWrapper}>
-            <img
-              src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600&q=80"
-              alt="Before Construction"
-              style={styles.imageBefore}
-            />
-            <div style={styles.badgeBefore}>Initial Site Phase</div>
+          {/* Before Image (Revealed by clip-path) */}
+          <img
+            src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600&q=80"
+            alt="Initial Site Phase"
+            style={styles.imageBefore}
+          />
+          <div className="compare-badge compare-badge-left" style={styles.badgeBefore}>
+            Initial Site Phase
           </div>
 
           {/* Divider Line & Handle */}
           <div style={styles.divider} />
           <div style={styles.handle}>
-            <Sliders size={22} />
+            <Sliders size={20} />
           </div>
         </div>
 
         <div style={styles.instruction}>
           <Sparkles size={16} color="#eab308" />
-          <span>Click and drag the slider horizontally to compare before and after</span>
+          <span>Drag or swipe slider horizontally to compare before & after</span>
         </div>
       </div>
     </section>

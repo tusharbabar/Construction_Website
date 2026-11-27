@@ -19,20 +19,20 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: MapPin, title: 'Visit Us', info: '123 Construction Ave, New York, NY 10001', color: '#eab308' },
-    { icon: Phone, title: 'Call Us', info: '+1 (555) 123-4567', color: '#3b82f6' },
-    { icon: Mail, title: 'Email Us', info: 'info@buildcraft.com', color: '#10b981' },
-    { icon: Clock, title: 'Working Hours', info: 'Mon - Fri: 8:00 AM - 6:00 PM', color: '#f97316' },
+    { icon: MapPin, title: 'Visit Headquarters', info: '123 Construction Ave, New York, NY 10001', color: '#eab308' },
+    { icon: Phone, title: 'Direct Hotline', info: '+1 (555) 123-4567', color: '#38bdf8' },
+    { icon: Mail, title: 'Inquiries & Bids', info: 'info@buildcraft.com', color: '#10b981' },
+    { icon: Clock, title: 'Operating Hours', info: 'Mon - Fri: 8:00 AM - 6:00 PM', color: '#f97316' },
   ];
 
   const inputStyle = {
     width: '100%',
-    padding: '14px 20px',
+    padding: '14px 18px',
     borderRadius: '12px',
-    border: '1px solid rgba(255,255,255,0.1)',
-    background: 'rgba(255,255,255,0.05)',
+    border: '1px solid rgba(255,255,255,0.12)',
+    background: 'rgba(255,255,255,0.04)',
     color: '#fff',
-    fontSize: '1rem',
+    fontSize: '16px', // 16px prevents iOS zoom on focus
     outline: 'none',
     transition: 'all 0.3s ease',
     fontFamily: 'inherit',
@@ -42,7 +42,7 @@ const Contact = () => {
   const styles = {
     section: {
       padding: '120px 0',
-      background: '#0f172a',
+      background: '#0a0f1d',
       position: 'relative',
     },
     container: {
@@ -52,7 +52,7 @@ const Contact = () => {
     },
     header: {
       textAlign: 'center',
-      marginBottom: '64px',
+      marginBottom: '60px',
     },
     sectionTag: {
       display: 'inline-flex',
@@ -72,7 +72,7 @@ const Contact = () => {
       borderRadius: '2px',
     },
     heading: {
-      fontSize: 'clamp(2rem, 4vw, 3rem)',
+      fontSize: 'clamp(1.8rem, 4vw, 3rem)',
       fontWeight: 800,
       color: '#fff',
       lineHeight: 1.2,
@@ -82,7 +82,7 @@ const Contact = () => {
       color: '#eab308',
     },
     subHeading: {
-      fontSize: '1.1rem',
+      fontSize: '1.05rem',
       color: 'rgba(255,255,255,0.6)',
       maxWidth: '600px',
       margin: '0 auto',
@@ -90,31 +90,31 @@ const Contact = () => {
     },
     grid: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 450px), 1fr))',
-      gap: '48px',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 460px), 1fr))',
+      gap: '40px',
       alignItems: 'start',
     },
     infoCards: {
       display: 'grid',
       gridTemplateColumns: 'repeat(2, 1fr)',
-      gap: '20px',
+      gap: '16px',
     },
     infoCard: {
-      padding: '28px',
+      padding: '24px 20px',
       borderRadius: '16px',
       background: 'rgba(255,255,255,0.03)',
       border: '1px solid rgba(255,255,255,0.06)',
-      transition: 'all 0.4s ease',
+      transition: 'all 0.3s ease',
     },
     infoIcon: (color) => ({
-      width: '48px',
-      height: '48px',
+      width: '44px',
+      height: '44px',
       borderRadius: '12px',
       background: `${color}15`,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      marginBottom: '16px',
+      marginBottom: '14px',
     }),
     infoTitle: {
       fontSize: '0.95rem',
@@ -124,29 +124,30 @@ const Contact = () => {
     },
     infoText: {
       fontSize: '0.85rem',
-      color: 'rgba(255,255,255,0.5)',
+      color: 'rgba(255,255,255,0.55)',
       lineHeight: 1.5,
     },
     form: {
-      padding: '40px',
+      padding: '36px 32px',
       borderRadius: '24px',
       background: 'rgba(255,255,255,0.03)',
       border: '1px solid rgba(255,255,255,0.08)',
+      boxShadow: '0 20px 50px rgba(0,0,0,0.3)',
     },
     formTitle: {
-      fontSize: '1.5rem',
+      fontSize: '1.45rem',
       fontWeight: 700,
       color: '#fff',
       marginBottom: '8px',
     },
     formSubtitle: {
-      fontSize: '0.95rem',
+      fontSize: '0.9rem',
       color: 'rgba(255,255,255,0.5)',
-      marginBottom: '32px',
+      marginBottom: '28px',
     },
     formRow: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+      gridTemplateColumns: 'repeat(2, 1fr)',
       gap: '16px',
       marginBottom: '16px',
     },
@@ -169,14 +170,14 @@ const Contact = () => {
       background: submitted
         ? 'linear-gradient(135deg, #10b981, #059669)'
         : 'linear-gradient(135deg, #eab308, #ca8a04)',
-      color: submitted ? '#fff' : '#0f172a',
-      padding: '16px 32px',
+      color: submitted ? '#fff' : '#0a0f1d',
+      padding: '16px 28px',
       borderRadius: '12px',
       border: 'none',
       fontWeight: 700,
-      fontSize: '1.05rem',
+      fontSize: '1rem',
       cursor: 'pointer',
-      transition: 'all 0.4s ease',
+      transition: 'all 0.3s ease',
       marginTop: '8px',
     },
     successMsg: {
@@ -184,6 +185,7 @@ const Contact = () => {
       color: '#10b981',
       fontSize: '0.95rem',
       marginTop: '12px',
+      fontWeight: 600,
     },
   };
 
@@ -197,23 +199,22 @@ const Contact = () => {
             <div style={styles.tagLine} />
           </div>
           <h2 style={styles.heading}>
-            Get In <span style={styles.headingHighlight}>Touch</span>
+            Let&apos;s Build Something <span style={styles.headingHighlight}>Legendary</span>
           </h2>
           <p style={styles.subHeading}>
-            Ready to start your project? Contact us today for a free
-            consultation and quote.
+            Ready to bring your commercial, residential, or industrial architectural project to life? Contact our engineering team today.
           </p>
         </div>
 
-        <div style={styles.grid}>
+        <div className="contact-grid" style={styles.grid}>
           <div>
-            <div style={styles.infoCards} data-aos="fade-right" data-aos-duration="800">
+            <div className="contact-info-cards" style={styles.infoCards} data-aos="fade-right" data-aos-duration="800">
               {contactInfo.map((info, i) => (
                 <div
                   key={i}
                   style={styles.infoCard}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = `${info.color}33`;
+                    e.currentTarget.style.borderColor = `${info.color}44`;
                     e.currentTarget.style.transform = 'translateY(-4px)';
                   }}
                   onMouseLeave={(e) => {
@@ -231,11 +232,11 @@ const Contact = () => {
             </div>
           </div>
 
-          <form style={styles.form} onSubmit={handleSubmit} data-aos="fade-left" data-aos-duration="800">
-            <h3 style={styles.formTitle}>Send Us a Message</h3>
-            <p style={styles.formSubtitle}>Fill out the form below and we'll get back to you within 24 hours.</p>
+          <form className="contact-form" style={styles.form} onSubmit={handleSubmit} data-aos="fade-left" data-aos-duration="800">
+            <h3 style={styles.formTitle}>Request Project Consultation</h3>
+            <p style={styles.formSubtitle}>Receive a free feasibility assessment and preliminary estimate within 24 hours.</p>
 
-            <div style={styles.formRow}>
+            <div className="contact-form-row" style={styles.formRow}>
               <div>
                 <label style={styles.label}>Full Name</label>
                 <input
@@ -246,7 +247,7 @@ const Contact = () => {
                   required
                   style={inputStyle}
                   onFocus={(e) => { e.target.style.borderColor = '#eab308'; e.target.style.boxShadow = '0 0 0 3px rgba(234,179,8,0.1)'; }}
-                  onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.1)'; e.target.style.boxShadow = 'none'; }}
+                  onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.12)'; e.target.style.boxShadow = 'none'; }}
                 />
               </div>
               <div>
@@ -259,12 +260,12 @@ const Contact = () => {
                   required
                   style={inputStyle}
                   onFocus={(e) => { e.target.style.borderColor = '#eab308'; e.target.style.boxShadow = '0 0 0 3px rgba(234,179,8,0.1)'; }}
-                  onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.1)'; e.target.style.boxShadow = 'none'; }}
+                  onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.12)'; e.target.style.boxShadow = 'none'; }}
                 />
               </div>
             </div>
 
-            <div style={styles.formRow}>
+            <div className="contact-form-row" style={styles.formRow}>
               <div>
                 <label style={styles.label}>Phone Number</label>
                 <input
@@ -274,40 +275,41 @@ const Contact = () => {
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   style={inputStyle}
                   onFocus={(e) => { e.target.style.borderColor = '#eab308'; e.target.style.boxShadow = '0 0 0 3px rgba(234,179,8,0.1)'; }}
-                  onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.1)'; e.target.style.boxShadow = 'none'; }}
+                  onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.12)'; e.target.style.boxShadow = 'none'; }}
                 />
               </div>
               <div>
-                <label style={styles.label}>Service Needed</label>
+                <label style={styles.label}>Sector of Interest</label>
                 <select
                   value={formData.service}
                   onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                   required
                   style={{ ...inputStyle, cursor: 'pointer', appearance: 'auto' }}
                   onFocus={(e) => { e.target.style.borderColor = '#eab308'; e.target.style.boxShadow = '0 0 0 3px rgba(234,179,8,0.1)'; }}
-                  onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.1)'; e.target.style.boxShadow = 'none'; }}
+                  onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.12)'; e.target.style.boxShadow = 'none'; }}
                 >
-                  <option value="" style={{ background: '#1e293b' }}>Select a service</option>
-                  <option value="commercial" style={{ background: '#1e293b' }}>Commercial Construction</option>
-                  <option value="residential" style={{ background: '#1e293b' }}>Residential Building</option>
-                  <option value="renovation" style={{ background: '#1e293b' }}>Renovation & Remodeling</option>
-                  <option value="interior" style={{ background: '#1e293b' }}>Interior Design</option>
-                  <option value="architecture" style={{ background: '#1e293b' }}>Architecture & Planning</option>
+                  <option value="" style={{ background: '#111827' }}>Select project type</option>
+                  <option value="commercial" style={{ background: '#111827' }}>Commercial Construction</option>
+                  <option value="residential" style={{ background: '#111827' }}>Residential Building</option>
+                  <option value="renovation" style={{ background: '#111827' }}>Renovation &amp; Remodeling</option>
+                  <option value="interior" style={{ background: '#111827' }}>Interior Fit-out</option>
+                  <option value="architecture" style={{ background: '#111827' }}>Architecture &amp; Planning</option>
+                  <option value="green" style={{ background: '#111827' }}>Green Sustainable Building</option>
                 </select>
               </div>
             </div>
 
             <div style={styles.fieldGroup}>
-              <label style={styles.label}>Message</label>
+              <label style={styles.label}>Project Scope &amp; Brief</label>
               <textarea
-                placeholder="Tell us about your project..."
+                placeholder="Tell us about location, square footage, budget, or architectural timeline..."
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 required
                 rows="4"
                 style={{ ...inputStyle, resize: 'vertical' }}
                 onFocus={(e) => { e.target.style.borderColor = '#eab308'; e.target.style.boxShadow = '0 0 0 3px rgba(234,179,8,0.1)'; }}
-                onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.1)'; e.target.style.boxShadow = 'none'; }}
+                onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.12)'; e.target.style.boxShadow = 'none'; }}
               />
             </div>
 
@@ -317,7 +319,7 @@ const Contact = () => {
               onMouseEnter={(e) => {
                 if (!submitted) {
                   e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 8px 30px rgba(234,179,8,0.3)';
+                  e.currentTarget.style.boxShadow = '0 8px 30px rgba(234,179,8,0.35)';
                 }
               }}
               onMouseLeave={(e) => {
@@ -325,9 +327,9 @@ const Contact = () => {
                 e.currentTarget.style.boxShadow = 'none';
               }}
             >
-              {submitted ? '✓ Message Sent!' : <><Send size={20} /> Send Message</>}
+              {submitted ? '✓ Consultation Requested!' : <><Send size={18} /> Submit Consultation Request</>}
             </button>
-            {submitted && <p style={styles.successMsg}>Thank you! We'll get back to you shortly.</p>}
+            {submitted && <p style={styles.successMsg}>Thank you! Our engineering team will contact you shortly.</p>}
           </form>
         </div>
       </div>

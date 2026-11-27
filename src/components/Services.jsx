@@ -23,7 +23,7 @@ const Services = () => {
       icon: Home,
       title: 'Residential Building',
       desc: 'Custom homes and residential complexes built with premium materials and meticulous attention to detail.',
-      color: '#3b82f6',
+      color: '#38bdf8',
       features: [
         'Custom architectural drafting & 3D visualizations',
         'Smart foundation engineering with seismic dampening',
@@ -65,7 +65,7 @@ const Services = () => {
       icon: Ruler,
       title: 'Architecture & Planning',
       desc: 'Innovative architectural designs and urban planning solutions for sustainable development.',
-      color: '#8b5cf6',
+      color: '#a855f7',
       features: [
         'BIM (Building Information Modeling) & 3D photorealistic renders',
         'Site feasibility, topography & soil mechanics analysis',
@@ -91,7 +91,7 @@ const Services = () => {
     },
   ];
 
-  const handleBookService = (serviceTitle) => {
+  const handleBookService = () => {
     setSelectedService(null);
     const contactSection = document.getElementById('contact');
     if (contactSection) {
@@ -112,7 +112,7 @@ const Services = () => {
     },
     header: {
       textAlign: 'center',
-      marginBottom: '72px',
+      marginBottom: '64px',
     },
     sectionTag: {
       display: 'inline-flex',
@@ -132,7 +132,7 @@ const Services = () => {
       borderRadius: '2px',
     },
     heading: {
-      fontSize: 'clamp(2rem, 4vw, 3rem)',
+      fontSize: 'clamp(1.8rem, 4vw, 3rem)',
       fontWeight: 800,
       color: '#fff',
       lineHeight: 1.2,
@@ -142,7 +142,7 @@ const Services = () => {
       color: '#eab308',
     },
     subHeading: {
-      fontSize: '1.1rem',
+      fontSize: '1.05rem',
       color: 'rgba(255,255,255,0.6)',
       maxWidth: '600px',
       margin: '0 auto',
@@ -150,16 +150,16 @@ const Services = () => {
     },
     grid: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 350px), 1fr))',
-      gap: '28px',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+      gap: '24px',
     },
     card: {
       position: 'relative',
-      padding: '40px 32px',
+      padding: '36px 28px',
       borderRadius: '20px',
       background: 'rgba(255,255,255,0.03)',
       border: '1px solid rgba(255,255,255,0.06)',
-      transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
+      transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
       cursor: 'pointer',
       overflow: 'hidden',
     },
@@ -174,34 +174,34 @@ const Services = () => {
       transition: 'opacity 0.4s ease',
     }),
     iconBox: (color) => ({
-      width: '64px',
-      height: '64px',
+      width: '58px',
+      height: '58px',
       borderRadius: '16px',
       background: `${color}15`,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      marginBottom: '24px',
+      marginBottom: '20px',
       transition: 'all 0.4s ease',
     }),
     cardTitle: {
-      fontSize: '1.3rem',
+      fontSize: '1.25rem',
       fontWeight: 700,
       color: '#fff',
-      marginBottom: '12px',
+      marginBottom: '10px',
     },
     cardDesc: {
-      fontSize: '0.95rem',
+      fontSize: '0.92rem',
       color: 'rgba(255,255,255,0.55)',
-      lineHeight: 1.7,
-      marginBottom: '20px',
+      lineHeight: 1.65,
+      marginBottom: '18px',
     },
     learnMore: (color) => ({
       display: 'inline-flex',
       alignItems: 'center',
       gap: '8px',
       color: color,
-      fontSize: '0.9rem',
+      fontSize: '0.88rem',
       fontWeight: 600,
       border: 'none',
       background: 'none',
@@ -212,34 +212,34 @@ const Services = () => {
     modalOverlay: {
       position: 'fixed',
       inset: 0,
-      background: 'rgba(0,0,0,0.8)',
+      background: 'rgba(0,0,0,0.85)',
       backdropFilter: 'blur(10px)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      padding: '24px',
+      padding: '16px',
       zIndex: 2000,
     },
     modalContent: {
       background: '#0f172a',
       border: '1px solid rgba(234, 179, 8, 0.3)',
       borderRadius: '24px',
-      padding: '40px',
-      maxWidth: '640px',
+      padding: '36px',
+      maxWidth: '620px',
       width: '100%',
       position: 'relative',
       boxShadow: '0 25px 60px rgba(0,0,0,0.7)',
     },
     modalClose: {
       position: 'absolute',
-      top: '20px',
-      right: '20px',
+      top: '16px',
+      right: '16px',
       background: 'rgba(255,255,255,0.06)',
       border: 'none',
       color: '#fff',
       borderRadius: '50%',
-      width: '40px',
-      height: '40px',
+      width: '38px',
+      height: '38px',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -265,17 +265,18 @@ const Services = () => {
           </p>
         </div>
 
-        <div style={styles.grid}>
+        <div className="services-grid" style={styles.grid}>
           {services.map((service, i) => (
             <div
               key={i}
+              className="service-card"
               style={styles.card}
               data-aos="fade-up"
               data-aos-duration="800"
-              data-aos-delay={i * 100}
+              data-aos-delay={i * 80}
               onClick={() => setSelectedService(service)}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-10px)';
+                e.currentTarget.style.transform = 'translateY(-8px)';
                 e.currentTarget.style.borderColor = `${service.color}44`;
                 e.currentTarget.style.boxShadow = `0 20px 60px ${service.color}20`;
                 const glow = e.currentTarget.querySelector('.card-glow');
@@ -295,7 +296,7 @@ const Services = () => {
             >
               <div className="card-glow" style={styles.cardGlow(service.color)} />
               <div className="icon-box" style={styles.iconBox(service.color)}>
-                <service.icon size={28} color={service.color} />
+                <service.icon size={26} color={service.color} />
               </div>
               <h3 style={styles.cardTitle}>{service.title}</h3>
               <p style={styles.cardDesc}>{service.desc}</p>
@@ -313,7 +314,7 @@ const Services = () => {
       {/* Service Details Modal */}
       {selectedService && (
         <div style={styles.modalOverlay} onClick={() => setSelectedService(null)}>
-          <div style={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+          <div className="responsive-modal-content" style={styles.modalContent} onClick={(e) => e.stopPropagation()}>
             <button
               style={styles.modalClose}
               onClick={() => setSelectedService(null)}
@@ -322,43 +323,43 @@ const Services = () => {
               <X size={20} />
             </button>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '20px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '18px', paddingRight: '40px' }}>
               <div style={styles.iconBox(selectedService.color)}>
-                <selectedService.icon size={32} color={selectedService.color} />
+                <selectedService.icon size={28} color={selectedService.color} />
               </div>
               <div>
-                <h3 style={{ fontSize: '1.6rem', color: '#fff', fontWeight: 800 }}>
+                <h3 style={{ fontSize: '1.4rem', color: '#fff', fontWeight: 800 }}>
                   {selectedService.title}
                 </h3>
-                <span style={{ color: selectedService.color, fontSize: '0.9rem', fontWeight: 600 }}>
+                <span style={{ color: selectedService.color, fontSize: '0.85rem', fontWeight: 600 }}>
                   Warranty: {selectedService.warranty}
                 </span>
               </div>
             </div>
 
-            <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1rem', lineHeight: 1.7, marginBottom: '24px' }}>
+            <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.95rem', lineHeight: 1.65, marginBottom: '20px' }}>
               {selectedService.desc}
             </p>
 
-            <h4 style={{ color: '#fff', fontSize: '1rem', fontWeight: 700, marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '1px' }}>
+            <h4 style={{ color: '#fff', fontSize: '0.95rem', fontWeight: 700, marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '1px' }}>
               Core Engineering Deliverables:
             </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '32px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '28px' }}>
               {selectedService.features.map((item, idx) => (
                 <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <CheckCircle size={18} color="#eab308" />
-                  <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.95rem' }}>{item}</span>
+                  <CheckCircle size={16} color="#eab308" style={{ flexShrink: 0 }} />
+                  <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.9rem' }}>{item}</span>
                 </div>
               ))}
             </div>
 
-            <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
               <button
                 style={{
-                  flex: 1,
+                  width: '100%',
                   background: 'linear-gradient(135deg, #eab308, #ca8a04)',
                   color: '#0a0f1d',
-                  padding: '14px 24px',
+                  padding: '14px 20px',
                   borderRadius: '12px',
                   border: 'none',
                   fontWeight: 700,
@@ -369,7 +370,7 @@ const Services = () => {
                   justifyContent: 'center',
                   gap: '8px',
                 }}
-                onClick={() => handleBookService(selectedService.title)}
+                onClick={handleBookService}
               >
                 Inquire For This Service <ArrowRight size={18} />
               </button>

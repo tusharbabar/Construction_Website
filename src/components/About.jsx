@@ -8,7 +8,7 @@ const About = () => {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) setIsVisible(true); },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
@@ -17,7 +17,7 @@ const About = () => {
   const features = [
     { icon: Shield, title: 'Safety First', desc: 'Highest safety standards on every project site' },
     { icon: Award, title: 'Award Winning', desc: 'Recognized excellence in construction quality' },
-    { icon: Users, title: 'Expert Team', desc: '150+ skilled professionals dedicated to your project' },
+    { icon: Users, title: 'Expert Team', desc: '180+ skilled professionals dedicated to your project' },
     { icon: Target, title: 'On Target', desc: 'Delivered on time and within budget, every time' },
   ];
 
@@ -44,8 +44,8 @@ const About = () => {
     },
     grid: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 500px), 1fr))',
-      gap: '64px',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))',
+      gap: '48px',
       alignItems: 'center',
     },
     imageCol: {
@@ -59,7 +59,7 @@ const About = () => {
     },
     image: {
       width: '100%',
-      height: '500px',
+      height: '460px',
       objectFit: 'cover',
       display: 'block',
       transition: 'transform 0.6s ease',
@@ -71,24 +71,25 @@ const About = () => {
     },
     expBadge: {
       position: 'absolute',
-      bottom: '-20px',
-      right: '-20px',
+      bottom: '-16px',
+      right: '-16px',
       background: 'linear-gradient(135deg, #eab308, #ca8a04)',
       borderRadius: '20px',
-      padding: '24px 32px',
+      padding: '20px 28px',
       textAlign: 'center',
-      boxShadow: '0 15px 40px rgba(234,179,8,0.3)',
+      boxShadow: '0 15px 40px rgba(234,179,8,0.35)',
+      zIndex: 2,
     },
     expNumber: {
-      fontSize: '3rem',
+      fontSize: '2.8rem',
       fontWeight: 800,
-      color: '#0f172a',
+      color: '#0a0f1d',
       lineHeight: 1,
     },
     expText: {
       fontSize: '0.85rem',
       fontWeight: 700,
-      color: '#0f172a',
+      color: '#0a0f1d',
       textTransform: 'uppercase',
       letterSpacing: '1px',
     },
@@ -111,42 +112,42 @@ const About = () => {
       borderRadius: '2px',
     },
     heading: {
-      fontSize: 'clamp(2rem, 4vw, 3rem)',
+      fontSize: 'clamp(1.8rem, 4vw, 3rem)',
       fontWeight: 800,
       color: '#fff',
       lineHeight: 1.2,
-      marginBottom: '24px',
+      marginBottom: '20px',
     },
     headingHighlight: {
       color: '#eab308',
     },
     description: {
-      fontSize: '1.05rem',
+      fontSize: '1rem',
       color: 'rgba(255,255,255,0.65)',
       lineHeight: 1.8,
-      marginBottom: '40px',
+      marginBottom: '36px',
     },
     featuresGrid: {
       display: 'grid',
       gridTemplateColumns: 'repeat(2, 1fr)',
-      gap: '20px',
+      gap: '16px',
     },
     featureCard: (i) => ({
       display: 'flex',
       alignItems: 'flex-start',
-      gap: '16px',
-      padding: '20px',
+      gap: '14px',
+      padding: '18px 16px',
       borderRadius: '16px',
       background: 'rgba(255,255,255,0.03)',
       border: '1px solid rgba(255,255,255,0.06)',
       transition: 'all 0.4s ease',
       opacity: isVisible ? 1 : 0,
       transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
-      transitionDelay: `${i * 0.15}s`,
+      transitionDelay: `${i * 0.12}s`,
     }),
     featureIcon: {
-      width: '44px',
-      height: '44px',
+      width: '42px',
+      height: '42px',
       borderRadius: '12px',
       background: 'rgba(234, 179, 8, 0.12)',
       display: 'flex',
@@ -155,15 +156,15 @@ const About = () => {
       flexShrink: 0,
     },
     featureTitle: {
-      fontSize: '1rem',
+      fontSize: '0.95rem',
       fontWeight: 700,
       color: '#fff',
       marginBottom: '4px',
     },
     featureDesc: {
-      fontSize: '0.85rem',
+      fontSize: '0.82rem',
       color: 'rgba(255,255,255,0.5)',
-      lineHeight: 1.5,
+      lineHeight: 1.45,
     },
   };
 
@@ -171,19 +172,20 @@ const About = () => {
     <section id="about" style={styles.section} ref={sectionRef}>
       <div style={styles.accentLine} />
       <div style={styles.container}>
-        <div style={styles.grid}>
+        <div className="about-grid" style={styles.grid}>
           <div style={styles.imageCol} data-aos="fade-right" data-aos-duration="1000">
             <div style={styles.imageWrapper}>
               <img
                 src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80"
                 alt="Construction site"
+                className="about-image"
                 style={styles.image}
               />
               <div style={styles.imageOverlay} />
             </div>
-            <div style={styles.expBadge}>
-              <div style={styles.expNumber}>25+</div>
-              <div style={styles.expText}>Years of<br />Experience</div>
+            <div className="about-exp-badge" style={styles.expBadge}>
+              <div style={styles.expNumber}>26+</div>
+              <div style={styles.expText}>Years of<br />Excellence</div>
             </div>
           </div>
 
@@ -193,17 +195,16 @@ const About = () => {
               About Us
             </div>
             <h2 style={styles.heading}>
-              We Build With <span style={styles.headingHighlight}>Passion</span> &<br />
-              Precision
+              We Build With <span style={styles.headingHighlight}>Passion</span> &amp;<br />
+              Engineering Precision
             </h2>
             <p style={styles.description}>
-              Since 1999, BuildCraft has been at the forefront of the construction
-              industry, delivering innovative building solutions that exceed
-              expectations. Our commitment to quality craftsmanship and sustainable
-              practices sets us apart.
+              Since 1999, BuildCraft has been a recognized national leader in the construction
+              industry, delivering architectural solutions that exceed code, safety, and client
+              expectations through sustainable practices and dedicated craftsmanship.
             </p>
 
-            <div style={styles.featuresGrid}>
+            <div className="about-features-grid" style={styles.featuresGrid}>
               {features.map((f, i) => (
                 <div
                   key={i}
@@ -220,7 +221,7 @@ const About = () => {
                   }}
                 >
                   <div style={styles.featureIcon}>
-                    <f.icon size={22} color="#eab308" />
+                    <f.icon size={20} color="#eab308" />
                   </div>
                   <div>
                     <div style={styles.featureTitle}>{f.title}</div>

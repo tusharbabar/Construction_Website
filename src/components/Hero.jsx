@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Play, ChevronDown, X, Sparkles } from 'lucide-react';
+import { ArrowRight, ChevronDown, Sparkles, Building2 } from 'lucide-react';
 
 const Hero = () => {
   const [loaded, setLoaded] = useState(false);
-  const [showVideoModal, setShowVideoModal] = useState(false);
 
   useEffect(() => {
     setLoaded(true);
@@ -70,11 +69,13 @@ const Hero = () => {
       gridTemplateColumns: '1fr',
       gap: '48px',
       alignItems: 'center',
+      width: '100%',
     },
     content: {
       opacity: loaded ? 1 : 0,
       transform: loaded ? 'translateY(0)' : 'translateY(40px)',
       transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1)',
+      width: '100%',
     },
     badge: {
       display: 'inline-flex',
@@ -83,12 +84,12 @@ const Hero = () => {
       background: 'rgba(234, 179, 8, 0.15)',
       border: '1px solid rgba(234, 179, 8, 0.35)',
       borderRadius: '50px',
-      padding: '8px 20px',
-      marginBottom: '24px',
+      padding: '8px 18px',
+      marginBottom: '20px',
       color: '#eab308',
-      fontSize: '0.875rem',
+      fontSize: '0.8rem',
       fontWeight: 700,
-      letterSpacing: '1.5px',
+      letterSpacing: '1.2px',
       textTransform: 'uppercase',
     },
     badgeDot: {
@@ -99,12 +100,12 @@ const Hero = () => {
       animation: 'pulse 2s ease-in-out infinite',
     },
     heading: {
-      fontSize: 'clamp(2.5rem, 6vw, 4.6rem)',
+      fontSize: 'clamp(2.1rem, 5.5vw, 4.4rem)',
       fontWeight: 800,
       color: '#fff',
-      lineHeight: 1.08,
-      marginBottom: '24px',
-      letterSpacing: '-1.5px',
+      lineHeight: 1.1,
+      marginBottom: '20px',
+      letterSpacing: '-1px',
     },
     headingHighlight: {
       background: 'linear-gradient(135deg, #eab308 0%, #fbbf24 60%, #fff 100%)',
@@ -113,17 +114,17 @@ const Hero = () => {
       backgroundClip: 'text',
     },
     subHeading: {
-      fontSize: 'clamp(1rem, 2vw, 1.25rem)',
+      fontSize: 'clamp(0.95rem, 1.8vw, 1.2rem)',
       color: 'rgba(255,255,255,0.7)',
-      lineHeight: 1.75,
-      marginBottom: '40px',
+      lineHeight: 1.7,
+      marginBottom: '36px',
       maxWidth: '650px',
     },
     buttonGroup: {
       display: 'flex',
       flexWrap: 'wrap',
-      gap: '16px',
-      marginBottom: '64px',
+      gap: '14px',
+      marginBottom: '56px',
     },
     primaryBtn: {
       display: 'inline-flex',
@@ -131,11 +132,11 @@ const Hero = () => {
       gap: '10px',
       background: 'linear-gradient(135deg, #eab308, #ca8a04)',
       color: '#0a0f1d',
-      padding: '16px 36px',
+      padding: '16px 32px',
       borderRadius: '50px',
       border: 'none',
       fontWeight: 700,
-      fontSize: '1.05rem',
+      fontSize: '1rem',
       cursor: 'pointer',
       transition: 'all 0.4s ease',
       boxShadow: '0 4px 25px rgba(234, 179, 8, 0.35)',
@@ -146,18 +147,18 @@ const Hero = () => {
       gap: '10px',
       background: 'rgba(255,255,255,0.08)',
       color: '#fff',
-      padding: '16px 36px',
+      padding: '16px 32px',
       borderRadius: '50px',
       border: '1px solid rgba(255,255,255,0.2)',
       fontWeight: 600,
-      fontSize: '1.05rem',
+      fontSize: '1rem',
       cursor: 'pointer',
       transition: 'all 0.4s ease',
       backdropFilter: 'blur(10px)',
     },
     statsRow: {
       display: 'flex',
-      gap: '48px',
+      gap: '40px',
       flexWrap: 'wrap',
     },
     stat: {
@@ -166,19 +167,19 @@ const Hero = () => {
       transition: 'all 0.8s ease',
     },
     statNumber: {
-      fontSize: '2.5rem',
+      fontSize: '2.4rem',
       fontWeight: 800,
       color: '#eab308',
       lineHeight: 1,
     },
     statLabel: {
-      fontSize: '0.9rem',
+      fontSize: '0.85rem',
       color: 'rgba(255,255,255,0.6)',
-      marginTop: '6px',
+      marginTop: '4px',
     },
     scrollIndicator: {
       position: 'absolute',
-      bottom: '36px',
+      bottom: '30px',
       left: '50%',
       transform: 'translateX(-50%)',
       display: 'flex',
@@ -195,43 +196,6 @@ const Hero = () => {
       letterSpacing: '2px',
       textTransform: 'uppercase',
     },
-    modalOverlay: {
-      position: 'fixed',
-      inset: 0,
-      background: 'rgba(0,0,0,0.88)',
-      backdropFilter: 'blur(12px)',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '24px',
-      zIndex: 3000,
-    },
-    modalContent: {
-      position: 'relative',
-      maxWidth: '850px',
-      width: '100%',
-      borderRadius: '24px',
-      overflow: 'hidden',
-      background: '#0a0f1d',
-      border: '1px solid rgba(234,179,8,0.3)',
-      boxShadow: '0 25px 60px rgba(0,0,0,0.8)',
-    },
-    modalClose: {
-      position: 'absolute',
-      top: '16px',
-      right: '16px',
-      zIndex: 20,
-      background: 'rgba(0,0,0,0.7)',
-      border: 'none',
-      color: '#fff',
-      borderRadius: '50%',
-      width: '40px',
-      height: '40px',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      cursor: 'pointer',
-    },
   };
 
   return (
@@ -242,25 +206,25 @@ const Hero = () => {
       <div style={styles.floatingShape1} />
       <div style={styles.floatingShape2} />
 
-      <div style={styles.container}>
+      <div className="hero-container" style={styles.container}>
         <div style={styles.content}>
           <div style={styles.badge}>
             <div style={styles.badgeDot} />
-            <Sparkles size={14} /> Premier Construction & Engineering
+            <Sparkles size={14} /> Premier Construction &amp; Engineering
           </div>
 
-          <h1 style={styles.heading}>
+          <h1 className="hero-heading" style={styles.heading}>
             Building Your{' '}
             <span style={styles.headingHighlight}>Vision</span>
             <br />
             With Architectural Mastery
           </h1>
 
-          <p style={styles.subHeading}>
+          <p className="hero-subheading" style={styles.subHeading}>
             With over 25 years of engineering leadership, we construct high-performance commercial towers, residential sanctuaries, and industrial complexes built for generations.
           </p>
 
-          <div style={styles.buttonGroup}>
+          <div className="hero-buttons" style={styles.buttonGroup}>
             <button
               style={styles.primaryBtn}
               onMouseEnter={(e) => {
@@ -273,11 +237,11 @@ const Hero = () => {
               }}
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             >
-              Start Your Project <ArrowRight size={20} />
+              Start Your Project <ArrowRight size={18} />
             </button>
             <button
               style={styles.secondaryBtn}
-              onClick={() => setShowVideoModal(true)}
+              onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
               onMouseEnter={(e) => {
                 e.currentTarget.style.background = 'rgba(255,255,255,0.15)';
                 e.currentTarget.style.borderColor = 'rgba(234,179,8,0.5)';
@@ -287,19 +251,19 @@ const Hero = () => {
                 e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)';
               }}
             >
-              <Play size={20} fill="#eab308" color="#eab308" /> Watch Showreel
+              <Building2 size={18} color="#eab308" /> Explore Projects
             </button>
           </div>
 
-          <div style={styles.statsRow}>
+          <div className="hero-stats-row" style={styles.statsRow}>
             {[
               { num: '540+', label: 'Delivered Projects' },
               { num: '26', label: 'Years Excellence' },
               { num: '180+', label: 'Engineers & Architects' },
               { num: '99.2%', label: 'On-Time Handover' },
             ].map((s, i) => (
-              <div key={i} style={{ ...styles.stat, transitionDelay: `${0.3 + i * 0.15}s` }}>
-                <div style={styles.statNumber}>{s.num}</div>
+              <div key={i} style={{ ...styles.stat, transitionDelay: `${0.2 + i * 0.12}s` }}>
+                <div className="hero-stat-number" style={styles.statNumber}>{s.num}</div>
                 <div style={styles.statLabel}>{s.label}</div>
               </div>
             ))}
@@ -308,44 +272,13 @@ const Hero = () => {
       </div>
 
       <div
+        className="hero-scroll-indicator"
         style={styles.scrollIndicator}
         onClick={() => document.getElementById('stats')?.scrollIntoView({ behavior: 'smooth' })}
       >
         <span style={styles.scrollText}>Explore More</span>
-        <ChevronDown size={20} />
+        <ChevronDown size={18} />
       </div>
-
-      {/* Cinematic Showreel Modal */}
-      {showVideoModal && (
-        <div style={styles.modalOverlay} onClick={() => setShowVideoModal(false)}>
-          <div style={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-            <button
-              style={styles.modalClose}
-              onClick={() => setShowVideoModal(false)}
-              aria-label="Close modal"
-            >
-              <X size={22} />
-            </button>
-            <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0 }}>
-              <iframe
-                style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
-                src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1"
-                title="BuildCraft Architectural Showcase"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-            <div style={{ padding: '24px', background: '#0a0f1d' }}>
-              <h3 style={{ color: '#fff', fontSize: '1.25rem', marginBottom: '8px' }}>
-                BuildCraft Architecture & Engineering Reel 2024
-              </h3>
-              <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem' }}>
-                A cinematic documentary tour inside our high-rise developments, sustainable living compounds, and earthquake-resilient structures.
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 };

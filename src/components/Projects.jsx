@@ -121,7 +121,7 @@ const Projects = () => {
     },
     header: {
       textAlign: 'center',
-      marginBottom: '48px',
+      marginBottom: '40px',
     },
     sectionTag: {
       display: 'inline-flex',
@@ -141,7 +141,7 @@ const Projects = () => {
       borderRadius: '2px',
     },
     heading: {
-      fontSize: 'clamp(2rem, 4vw, 3rem)',
+      fontSize: 'clamp(1.8rem, 4vw, 3rem)',
       fontWeight: 800,
       color: '#fff',
       lineHeight: 1.2,
@@ -151,7 +151,7 @@ const Projects = () => {
       color: '#eab308',
     },
     subHeading: {
-      fontSize: '1.1rem',
+      fontSize: '1.05rem',
       color: 'rgba(255,255,255,0.6)',
       maxWidth: '600px',
       margin: '0 auto',
@@ -160,25 +160,27 @@ const Projects = () => {
     filterRow: {
       display: 'flex',
       justifyContent: 'center',
-      gap: '12px',
-      marginBottom: '48px',
+      gap: '10px',
+      marginBottom: '40px',
       flexWrap: 'wrap',
     },
     filterBtn: (active) => ({
-      padding: '10px 24px',
+      padding: '9px 20px',
       borderRadius: '50px',
       border: 'none',
       background: active ? 'linear-gradient(135deg, #eab308, #ca8a04)' : 'rgba(255,255,255,0.06)',
       color: active ? '#0a0f1d' : 'rgba(255,255,255,0.7)',
       fontWeight: active ? 700 : 500,
-      fontSize: '0.9rem',
+      fontSize: '0.85rem',
       cursor: 'pointer',
       transition: 'all 0.3s ease',
+      whiteSpace: 'nowrap',
+      flexShrink: 0,
     }),
     grid: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))',
-      gap: '28px',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+      gap: '24px',
     },
     card: {
       position: 'relative',
@@ -190,7 +192,7 @@ const Projects = () => {
     },
     cardImage: {
       width: '100%',
-      height: '350px',
+      height: '320px',
       objectFit: 'cover',
       display: 'block',
       transition: 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)',
@@ -206,39 +208,40 @@ const Projects = () => {
       bottom: 0,
       left: 0,
       right: 0,
-      padding: '28px',
+      padding: '24px 20px',
       transition: 'transform 0.4s ease',
     },
     cardCategory: {
       display: 'inline-block',
-      padding: '4px 14px',
+      padding: '4px 12px',
       borderRadius: '50px',
       background: 'rgba(234, 179, 8, 0.2)',
       color: '#eab308',
-      fontSize: '0.75rem',
+      fontSize: '0.72rem',
       fontWeight: 600,
       letterSpacing: '1px',
       textTransform: 'uppercase',
-      marginBottom: '10px',
+      marginBottom: '8px',
     },
     cardTitle: {
-      fontSize: '1.3rem',
+      fontSize: '1.25rem',
       fontWeight: 700,
       color: '#fff',
-      marginBottom: '8px',
+      marginBottom: '6px',
     },
     cardMeta: {
       display: 'flex',
-      gap: '16px',
-      fontSize: '0.85rem',
+      gap: '14px',
+      fontSize: '0.82rem',
       color: 'rgba(255,255,255,0.6)',
+      flexWrap: 'wrap',
     },
     cardArrow: {
       position: 'absolute',
-      top: '20px',
-      right: '20px',
-      width: '44px',
-      height: '44px',
+      top: '16px',
+      right: '16px',
+      width: '40px',
+      height: '40px',
       borderRadius: '50%',
       background: 'linear-gradient(135deg, #eab308, #ca8a04)',
       display: 'flex',
@@ -252,19 +255,19 @@ const Projects = () => {
     modalOverlay: {
       position: 'fixed',
       inset: 0,
-      background: 'rgba(0,0,0,0.85)',
+      background: 'rgba(0,0,0,0.88)',
       backdropFilter: 'blur(10px)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      padding: '24px',
+      padding: '16px',
       zIndex: 2500,
     },
     modalCard: {
       background: '#0f172a',
       borderRadius: '24px',
       border: '1px solid rgba(234,179,8,0.3)',
-      maxWidth: '750px',
+      maxWidth: '720px',
       width: '100%',
       maxHeight: '90vh',
       overflowY: 'auto',
@@ -273,14 +276,14 @@ const Projects = () => {
     },
     modalClose: {
       position: 'absolute',
-      top: '20px',
-      right: '20px',
-      background: 'rgba(0,0,0,0.6)',
+      top: '14px',
+      right: '14px',
+      background: 'rgba(0,0,0,0.65)',
       border: 'none',
       color: '#fff',
       borderRadius: '50%',
-      width: '40px',
-      height: '40px',
+      width: '36px',
+      height: '36px',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -306,7 +309,7 @@ const Projects = () => {
           </p>
         </div>
 
-        <div style={styles.filterRow} data-aos="fade-up" data-aos-delay="200">
+        <div className="projects-filter-row" style={styles.filterRow} data-aos="fade-up" data-aos-delay="200">
           {filters.map((f) => (
             <button
               key={f}
@@ -330,19 +333,19 @@ const Projects = () => {
           ))}
         </div>
 
-        <div style={styles.grid}>
+        <div className="projects-grid" style={styles.grid}>
           {filtered.map((project, i) => (
             <div
               key={project.title}
               style={styles.card}
               data-aos="zoom-in"
               data-aos-duration="800"
-              data-aos-delay={i * 100}
+              data-aos-delay={i * 80}
               onClick={() => setSelectedProject(project)}
               onMouseEnter={(e) => {
                 const img = e.currentTarget.querySelector('img');
                 const arrow = e.currentTarget.querySelector('.project-arrow');
-                if (img) img.style.transform = 'scale(1.1)';
+                if (img) img.style.transform = 'scale(1.08)';
                 if (arrow) {
                   arrow.style.opacity = '1';
                   arrow.style.transform = 'translateY(0)';
@@ -358,7 +361,7 @@ const Projects = () => {
                 }
               }}
             >
-              <img src={project.image} alt={project.title} style={styles.cardImage} />
+              <img src={project.image} alt={project.title} className="project-card-image" style={styles.cardImage} />
               <div style={styles.cardOverlay} />
               <div style={styles.cardContent}>
                 <div style={styles.cardCategory}>{project.category}</div>
@@ -369,7 +372,7 @@ const Projects = () => {
                 </div>
               </div>
               <div className="project-arrow" style={styles.cardArrow}>
-                <ArrowUpRight size={22} color="#0a0f1d" />
+                <ArrowUpRight size={20} color="#0a0f1d" />
               </div>
             </div>
           ))}
@@ -379,57 +382,57 @@ const Projects = () => {
       {/* Project Lightbox Modal */}
       {selectedProject && (
         <div style={styles.modalOverlay} onClick={() => setSelectedProject(null)}>
-          <div style={styles.modalCard} onClick={(e) => e.stopPropagation()}>
+          <div className="responsive-modal-content" style={styles.modalCard} onClick={(e) => e.stopPropagation()}>
             <button
               style={styles.modalClose}
               onClick={() => setSelectedProject(null)}
               aria-label="Close modal"
             >
-              <X size={20} />
+              <X size={18} />
             </button>
 
-            <div style={{ position: 'relative', height: '320px' }}>
+            <div style={{ position: 'relative', height: '240px' }}>
               <img
                 src={selectedProject.image}
                 alt={selectedProject.title}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
-              <div style={{ position: 'absolute', bottom: '16px', left: '24px' }}>
-                <span style={{ background: '#eab308', color: '#0a0f1d', padding: '6px 14px', borderRadius: '50px', fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase' }}>
+              <div style={{ position: 'absolute', bottom: '14px', left: '18px' }}>
+                <span style={{ background: '#eab308', color: '#0a0f1d', padding: '5px 12px', borderRadius: '50px', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase' }}>
                   {selectedProject.category}
                 </span>
               </div>
             </div>
 
-            <div style={{ padding: '32px' }}>
-              <h3 style={{ fontSize: '1.8rem', color: '#fff', fontWeight: 800, marginBottom: '12px' }}>
+            <div style={{ padding: '24px 20px' }}>
+              <h3 style={{ fontSize: '1.5rem', color: '#fff', fontWeight: 800, marginBottom: '10px' }}>
                 {selectedProject.title}
               </h3>
 
-              <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', marginBottom: '24px', paddingBottom: '20px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#eab308', fontSize: '0.9rem' }}>
-                  <MapPin size={18} /> {selectedProject.location}
+              <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '20px', paddingBottom: '16px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#eab308', fontSize: '0.85rem' }}>
+                  <MapPin size={16} /> {selectedProject.location}
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'rgba(255,255,255,0.7)', fontSize: '0.9rem' }}>
-                  <Calendar size={18} /> {selectedProject.year}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'rgba(255,255,255,0.7)', fontSize: '0.85rem' }}>
+                  <Calendar size={16} /> {selectedProject.year}
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#10b981', fontSize: '0.9rem', fontWeight: 700 }}>
-                  <ShieldCheck size={18} /> Project Budget: {selectedProject.budget}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#10b981', fontSize: '0.85rem', fontWeight: 700 }}>
+                  <ShieldCheck size={16} /> Budget: {selectedProject.budget}
                 </div>
               </div>
 
-              <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '1rem', lineHeight: 1.7, marginBottom: '24px' }}>
+              <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.92rem', lineHeight: 1.65, marginBottom: '20px' }}>
                 {selectedProject.description}
               </p>
 
-              <h4 style={{ color: '#fff', fontSize: '1rem', fontWeight: 700, marginBottom: '14px', textTransform: 'uppercase', letterSpacing: '1px' }}>
+              <h4 style={{ color: '#fff', fontSize: '0.92rem', fontWeight: 700, marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '1px' }}>
                 Engineering Milestones:
               </h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '28px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '24px' }}>
                 {selectedProject.highlights.map((h, idx) => (
-                  <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                    <CheckCircle size={18} color="#eab308" style={{ marginTop: '3px', flexShrink: 0 }} />
-                    <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.95rem' }}>{h}</span>
+                  <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+                    <CheckCircle size={16} color="#eab308" style={{ marginTop: '3px', flexShrink: 0 }} />
+                    <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.88rem' }}>{h}</span>
                   </div>
                 ))}
               </div>
@@ -439,11 +442,11 @@ const Projects = () => {
                   width: '100%',
                   background: 'linear-gradient(135deg, #eab308, #ca8a04)',
                   color: '#0a0f1d',
-                  padding: '16px',
+                  padding: '14px',
                   borderRadius: '12px',
                   border: 'none',
                   fontWeight: 700,
-                  fontSize: '1rem',
+                  fontSize: '0.95rem',
                   cursor: 'pointer',
                   boxShadow: '0 8px 25px rgba(234,179,8,0.35)',
                 }}
