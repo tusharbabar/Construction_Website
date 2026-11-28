@@ -137,9 +137,15 @@ section {
    RESPONSIVE MEDIA QUERIES (Mobile & Tablet)
    ============================================================ */
 
+::selection {
+  background: #eab308;
+  color: #0a0f1d;
+}
+
 @media (max-width: 991px) {
   .desktop-nav,
-  .desktop-cta {
+  .desktop-cta,
+  .desktop-sound {
     display: none !important;
   }
   .mobile-toggle {

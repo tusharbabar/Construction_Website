@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ChevronDown, Sparkles, Building2 } from 'lucide-react';
+import { ArrowRight, ChevronDown, Sparkles, Building2, Compass } from 'lucide-react';
 
 const Hero = () => {
   const [loaded, setLoaded] = useState(false);
@@ -24,107 +24,90 @@ const Hero = () => {
       backgroundSize: 'cover',
       backgroundPosition: 'center',
       backgroundAttachment: 'fixed',
-      filter: 'brightness(0.28)',
+      filter: 'brightness(0.24)',
     },
     gradientOverlay: {
       position: 'absolute',
       inset: 0,
-      background: 'linear-gradient(135deg, rgba(10,15,29,0.92) 0%, rgba(10,15,29,0.65) 50%, rgba(234,179,8,0.12) 100%)',
+      background: 'linear-gradient(135deg, rgba(10,15,29,0.95) 0%, rgba(10,15,29,0.7) 50%, rgba(234,179,8,0.1) 100%)',
     },
     geometricPattern: {
       position: 'absolute',
       inset: 0,
-      opacity: 0.04,
+      opacity: 0.03,
       backgroundImage: `repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(234,179,8,0.5) 35px, rgba(234,179,8,0.5) 36px)`,
-    },
-    floatingShape1: {
-      position: 'absolute',
-      top: '15%',
-      right: '8%',
-      width: '320px',
-      height: '320px',
-      borderRadius: '50%',
-      background: 'radial-gradient(circle, rgba(234,179,8,0.1) 0%, transparent 70%)',
-      animation: 'float 7s ease-in-out infinite',
-      pointerEvents: 'none',
-    },
-    floatingShape2: {
-      position: 'absolute',
-      bottom: '12%',
-      left: '4%',
-      width: '240px',
-      height: '240px',
-      borderRadius: '50%',
-      background: 'radial-gradient(circle, rgba(234,179,8,0.08) 0%, transparent 70%)',
-      animation: 'float 9s ease-in-out infinite reverse',
-      pointerEvents: 'none',
     },
     container: {
       position: 'relative',
       zIndex: 10,
-      maxWidth: '1280px',
+      maxWidth: '1320px',
       margin: '0 auto',
-      padding: '130px 24px 80px',
+      padding: '140px 24px 80px',
       display: 'grid',
       gridTemplateColumns: '1fr',
-      gap: '48px',
+      gap: '40px',
       alignItems: 'center',
       width: '100%',
     },
     content: {
       opacity: loaded ? 1 : 0,
       transform: loaded ? 'translateY(0)' : 'translateY(40px)',
-      transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1)',
+      transition: 'all 1s cubic-bezier(0.2, 0, 0.2, 1)',
       width: '100%',
+      maxWidth: '900px',
     },
     badge: {
       display: 'inline-flex',
       alignItems: 'center',
-      gap: '8px',
-      background: 'rgba(234, 179, 8, 0.15)',
+      gap: '10px',
+      background: 'rgba(234, 179, 8, 0.12)',
       border: '1px solid rgba(234, 179, 8, 0.35)',
       borderRadius: '50px',
-      padding: '8px 18px',
-      marginBottom: '20px',
+      padding: '8px 20px',
+      marginBottom: '24px',
       color: '#eab308',
       fontSize: '0.8rem',
-      fontWeight: 700,
-      letterSpacing: '1.2px',
+      fontWeight: 600,
+      letterSpacing: '2px',
       textTransform: 'uppercase',
+      fontFamily: "'Cinzel', serif",
     },
     badgeDot: {
-      width: '8px',
-      height: '8px',
+      width: '7px',
+      height: '7px',
       borderRadius: '50%',
       background: '#eab308',
       animation: 'pulse 2s ease-in-out infinite',
     },
     heading: {
-      fontSize: 'clamp(2.1rem, 5.5vw, 4.4rem)',
-      fontWeight: 800,
+      fontFamily: "'Cormorant Garamond', Georgia, serif",
+      fontSize: 'clamp(2.6rem, 6.2vw, 5.2rem)',
+      fontWeight: 400,
       color: '#fff',
-      lineHeight: 1.1,
+      lineHeight: 1.08,
       marginBottom: '20px',
-      letterSpacing: '-1px',
+      letterSpacing: '-0.5px',
     },
     headingHighlight: {
+      fontStyle: 'italic',
       background: 'linear-gradient(135deg, #eab308 0%, #fbbf24 60%, #fff 100%)',
       WebkitBackgroundClip: 'text',
       WebkitTextFillColor: 'transparent',
       backgroundClip: 'text',
     },
     subHeading: {
-      fontSize: 'clamp(0.95rem, 1.8vw, 1.2rem)',
+      fontSize: 'clamp(1rem, 2vw, 1.2rem)',
       color: 'rgba(255,255,255,0.7)',
-      lineHeight: 1.7,
-      marginBottom: '36px',
-      maxWidth: '650px',
+      lineHeight: 1.8,
+      marginBottom: '40px',
+      maxWidth: '680px',
+      fontFamily: "'Plus Jakarta Sans', sans-serif",
     },
     buttonGroup: {
       display: 'flex',
       flexWrap: 'wrap',
       gap: '14px',
-      marginBottom: '56px',
+      marginBottom: '64px',
     },
     primaryBtn: {
       display: 'inline-flex',
@@ -132,34 +115,39 @@ const Hero = () => {
       gap: '10px',
       background: 'linear-gradient(135deg, #eab308, #ca8a04)',
       color: '#0a0f1d',
-      padding: '16px 32px',
+      padding: '16px 34px',
       borderRadius: '50px',
       border: 'none',
       fontWeight: 700,
-      fontSize: '1rem',
+      fontSize: '0.95rem',
       cursor: 'pointer',
       transition: 'all 0.4s ease',
       boxShadow: '0 4px 25px rgba(234, 179, 8, 0.35)',
+      fontFamily: "'Plus Jakarta Sans', sans-serif",
+      letterSpacing: '0.5px',
     },
     secondaryBtn: {
       display: 'inline-flex',
       alignItems: 'center',
       gap: '10px',
-      background: 'rgba(255,255,255,0.08)',
+      background: 'rgba(255,255,255,0.06)',
       color: '#fff',
-      padding: '16px 32px',
+      padding: '16px 34px',
       borderRadius: '50px',
-      border: '1px solid rgba(255,255,255,0.2)',
+      border: '1px solid rgba(255,255,255,0.18)',
       fontWeight: 600,
-      fontSize: '1rem',
+      fontSize: '0.95rem',
       cursor: 'pointer',
       transition: 'all 0.4s ease',
       backdropFilter: 'blur(10px)',
+      fontFamily: "'Plus Jakarta Sans', sans-serif",
     },
     statsRow: {
       display: 'flex',
-      gap: '40px',
+      gap: '44px',
       flexWrap: 'wrap',
+      borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+      paddingTop: '32px',
     },
     stat: {
       opacity: loaded ? 1 : 0,
@@ -167,15 +155,18 @@ const Hero = () => {
       transition: 'all 0.8s ease',
     },
     statNumber: {
-      fontSize: '2.4rem',
-      fontWeight: 800,
+      fontSize: '2.5rem',
+      fontWeight: 700,
       color: '#eab308',
       lineHeight: 1,
+      fontFamily: "'Cinzel', serif",
     },
     statLabel: {
-      fontSize: '0.85rem',
+      fontSize: '0.82rem',
       color: 'rgba(255,255,255,0.6)',
-      marginTop: '4px',
+      marginTop: '6px',
+      textTransform: 'uppercase',
+      letterSpacing: '1px',
     },
     scrollIndicator: {
       position: 'absolute',
@@ -192,9 +183,10 @@ const Hero = () => {
       zIndex: 10,
     },
     scrollText: {
-      fontSize: '0.75rem',
-      letterSpacing: '2px',
+      fontSize: '0.72rem',
+      letterSpacing: '3px',
       textTransform: 'uppercase',
+      fontFamily: "'Cinzel', serif",
     },
   };
 
@@ -203,25 +195,21 @@ const Hero = () => {
       <div style={styles.bgOverlay} />
       <div style={styles.gradientOverlay} />
       <div style={styles.geometricPattern} />
-      <div style={styles.floatingShape1} />
-      <div style={styles.floatingShape2} />
 
       <div className="hero-container" style={styles.container}>
         <div style={styles.content}>
           <div style={styles.badge}>
             <div style={styles.badgeDot} />
-            <Sparkles size={14} /> Premier Construction &amp; Engineering
+            <Compass size={15} /> [ 40.7128° N, 74.0060° W ] • THE ATELIER OF STRUCTURE
           </div>
 
           <h1 className="hero-heading" style={styles.heading}>
-            Building Your{' '}
-            <span style={styles.headingHighlight}>Vision</span>
-            <br />
-            With Architectural Mastery
+            Building Your Vision With{' '}
+            <span style={styles.headingHighlight}>Architectural Mastery</span>
           </h1>
 
           <p className="hero-subheading" style={styles.subHeading}>
-            With over 25 years of engineering leadership, we construct high-performance commercial towers, residential sanctuaries, and industrial complexes built for generations.
+            An award-winning design-build collective uniting raw elemental geometry, sustainable engineering, and timeless monolithic spaces.
           </p>
 
           <div className="hero-buttons" style={styles.buttonGroup}>
@@ -235,9 +223,9 @@ const Hero = () => {
                 e.currentTarget.style.transform = 'translateY(0)';
                 e.currentTarget.style.boxShadow = '0 4px 25px rgba(234, 179, 8, 0.35)';
               }}
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => document.getElementById('journey')?.scrollIntoView({ behavior: 'smooth' })}
             >
-              Start Your Project <ArrowRight size={18} />
+              Begin The Journey <Sparkles size={16} />
             </button>
             <button
               style={styles.secondaryBtn}
@@ -247,20 +235,20 @@ const Hero = () => {
                 e.currentTarget.style.borderColor = 'rgba(234,179,8,0.5)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'rgba(255,255,255,0.08)';
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)';
+                e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
+                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.18)';
               }}
             >
-              <Building2 size={18} color="#eab308" /> Explore Projects
+              <Building2 size={16} color="#eab308" /> Explore Portfolio
             </button>
           </div>
 
           <div className="hero-stats-row" style={styles.statsRow}>
             {[
-              { num: '540+', label: 'Delivered Projects' },
-              { num: '26', label: 'Years Excellence' },
-              { num: '180+', label: 'Engineers & Architects' },
-              { num: '99.2%', label: 'On-Time Handover' },
+              { num: '540+', label: 'Completed Works' },
+              { num: '26', label: 'Years Of Mastery' },
+              { num: '180+', label: 'Atelier Craftsmen' },
+              { num: '99.2%', label: 'On-Time Precision' },
             ].map((s, i) => (
               <div key={i} style={{ ...styles.stat, transitionDelay: `${0.2 + i * 0.12}s` }}>
                 <div className="hero-stat-number" style={styles.statNumber}>{s.num}</div>
@@ -274,9 +262,9 @@ const Hero = () => {
       <div
         className="hero-scroll-indicator"
         style={styles.scrollIndicator}
-        onClick={() => document.getElementById('stats')?.scrollIntoView({ behavior: 'smooth' })}
+        onClick={() => document.getElementById('journey')?.scrollIntoView({ behavior: 'smooth' })}
       >
-        <span style={styles.scrollText}>Explore More</span>
+        <span style={styles.scrollText}>Descend To Discover</span>
         <ChevronDown size={18} />
       </div>
     </section>

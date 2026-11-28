@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, HardHat } from 'lucide-react';
+import Soundscape from './Soundscape';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,7 +23,7 @@ const Navbar = () => {
     };
   }, [isOpen]);
 
-  const navLinks = ['Home', 'About', 'Services', 'Projects', 'Estimator', 'Testimonials', 'Contact'];
+  const navLinks = ['Home', 'Journey', 'About', 'Services', 'Projects', 'Estimator', 'Testimonials', 'Contact'];
 
   const styles = {
     nav: {
@@ -38,9 +39,9 @@ const Navbar = () => {
       borderBottom: scrolled ? '1px solid rgba(234, 179, 8, 0.2)' : 'none',
     },
     container: {
-      maxWidth: '1280px',
+      maxWidth: '1320px',
       margin: '0 auto',
-      padding: '0 20px',
+      padding: '0 24px',
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'center',
@@ -53,33 +54,40 @@ const Navbar = () => {
       textDecoration: 'none',
       color: '#fff',
       fontSize: '1.45rem',
-      fontWeight: 800,
-      letterSpacing: '-0.5px',
+      fontWeight: 700,
+      fontFamily: "'Cinzel', serif",
+      letterSpacing: '1px',
     },
     logoIcon: {
       color: '#eab308',
-      width: 28,
-      height: 28,
+      width: 26,
+      height: 26,
     },
     logoSpan: {
       color: '#eab308',
     },
     desktopLinks: {
       display: 'flex',
-      gap: '6px',
+      gap: '4px',
       listStyle: 'none',
       margin: 0,
       padding: 0,
     },
     link: {
-      color: 'rgba(255,255,255,0.8)',
+      color: 'rgba(255,255,255,0.75)',
       textDecoration: 'none',
-      padding: '8px 14px',
+      padding: '8px 12px',
       borderRadius: '8px',
-      fontSize: '0.9rem',
+      fontSize: '0.88rem',
       fontWeight: 500,
       transition: 'all 0.25s ease',
       cursor: 'pointer',
+      letterSpacing: '0.5px',
+    },
+    rightControls: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '12px',
     },
     ctaButton: {
       background: 'linear-gradient(135deg, #eab308, #ca8a04)',
@@ -88,10 +96,11 @@ const Navbar = () => {
       borderRadius: '50px',
       border: 'none',
       fontWeight: 700,
-      fontSize: '0.9rem',
+      fontSize: '0.88rem',
       cursor: 'pointer',
       transition: 'all 0.3s ease',
       boxShadow: '0 4px 15px rgba(234, 179, 8, 0.3)',
+      letterSpacing: '0.5px',
     },
     mobileToggle: {
       display: 'none',
@@ -108,7 +117,7 @@ const Navbar = () => {
       position: 'fixed',
       top: 0,
       right: 0,
-      width: 'min(300px, 82vw)',
+      width: 'min(310px, 84vw)',
       height: '100vh',
       background: 'rgba(10, 15, 29, 0.98)',
       backdropFilter: 'blur(25px)',
@@ -172,7 +181,7 @@ const Navbar = () => {
                     e.target.style.background = 'rgba(234, 179, 8, 0.1)';
                   }}
                   onMouseLeave={(e) => {
-                    e.target.style.color = 'rgba(255,255,255,0.8)';
+                    e.target.style.color = 'rgba(255,255,255,0.75)';
                     e.target.style.background = 'transparent';
                   }}
                 >
@@ -182,37 +191,43 @@ const Navbar = () => {
             ))}
           </ul>
 
-          <button
-            style={styles.ctaButton}
-            className="desktop-cta"
-            onMouseEnter={(e) => {
-              e.target.style.transform = 'translateY(-2px)';
-              e.target.style.boxShadow = '0 6px 25px rgba(234, 179, 8, 0.4)';
-            }}
-            onMouseLeave={(e) => {
-              e.target.style.transform = 'translateY(0)';
-              e.target.style.boxShadow = '0 4px 15px rgba(234, 179, 8, 0.3)';
-            }}
-            onClick={() => scrollTo('Contact')}
-          >
-            Get a Quote
-          </button>
+          <div style={styles.rightControls}>
+            <div className="desktop-sound">
+              <Soundscape />
+            </div>
 
-          <button
-            style={styles.mobileToggle}
-            className="mobile-toggle"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle navigation menu"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+            <button
+              style={styles.ctaButton}
+              className="desktop-cta"
+              onMouseEnter={(e) => {
+                e.target.style.transform = 'translateY(-2px)';
+                e.target.style.boxShadow = '0 6px 25px rgba(234, 179, 8, 0.4)';
+              }}
+              onMouseLeave={(e) => {
+                e.target.style.transform = 'translateY(0)';
+                e.target.style.boxShadow = '0 4px 15px rgba(234, 179, 8, 0.3)';
+              }}
+              onClick={() => scrollTo('Contact')}
+            >
+              Get a Quote
+            </button>
+
+            <button
+              style={styles.mobileToggle}
+              className="mobile-toggle"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle navigation menu"
+            >
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </nav>
 
       <div style={styles.overlay} onClick={() => setIsOpen(false)} />
       <div style={styles.mobileMenu}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', paddingBottom: '16px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-          <span style={{ color: '#fff', fontWeight: 800, fontSize: '1.2rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', paddingBottom: '16px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+          <span style={{ color: '#fff', fontWeight: 700, fontSize: '1.2rem', fontFamily: "'Cinzel', serif", display: 'flex', alignItems: 'center', gap: '8px' }}>
             <HardHat size={22} color="#eab308" /> Build<span style={{ color: '#eab308' }}>Craft</span>
           </span>
           <button
@@ -222,6 +237,10 @@ const Navbar = () => {
           >
             <X size={22} />
           </button>
+        </div>
+
+        <div style={{ marginBottom: '16px' }}>
+          <Soundscape />
         </div>
 
         {navLinks.map((link) => (
@@ -241,6 +260,7 @@ const Navbar = () => {
             {link}
           </a>
         ))}
+
         <button
           style={{ ...styles.ctaButton, marginTop: '20px', width: '100%', padding: '14px' }}
           onClick={() => scrollTo('Contact')}
